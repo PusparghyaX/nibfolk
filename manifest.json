@@ -1,0 +1,11 @@
+{
+ "name":"nibfolk","version":"0.5.0","manifest_version":3,
+ "description":"Review AI pastes, clean documents and point to browser results locally.",
+ "action":{"default_title":"Open nibfolk"},
+ "background":{"service_worker":"extension/background.js","type":"module"},
+ "permissions":["scripting"],
+ "optional_permissions":["tabs","history","sessions"],
+ "optional_host_permissions":["https://*/*","http://*/*"],
+ "commands":{"there":{"suggested_key":{"default":"Alt+Space"},"description":"Summon THERE!"}},
+ "content_security_policy":{"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' data: https: http:"}
+}

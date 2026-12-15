@@ -1,0 +1,357 @@
+#cards {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 14px;
+}
+#cards button:last-child {
+  background: #ffe5a1;
+}
+#cards button {
+  gap: 5px;
+  padding: 14px 9px;
+}
+#cards b {
+  font-size: 22px;
+}
+#cards span {
+  font-size: 13px;
+}
+#fit {
+  padding: clamp(14px, 3vw, 30px);
+}
+#fit h2 {
+  font-size: 30px;
+  letter-spacing: -1.3px;
+  margin: 0;
+}
+#fit h3 {
+  margin: 12px 0;
+  font-size: 18px;
+}
+#fit p,
+#fit small {
+  font-size: 14px;
+  line-height: 1.55;
+  margin: 6px 0 12px;
+}
+#fit label {
+  font-size: 13px;
+  font-weight: bold;
+}
+#fit select,
+#fit input {
+  background: var(--card);
+  border-radius: 9px;
+  border: 1px solid var(--line);
+  padding: 11px;
+  color: inherit;
+  font: 15px Arial;
+  max-width: 100%;
+}
+#fit button {
+  font-size: 14px;
+}
+.ftop,
+#job,
+#quants {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-wrap: wrap;
+  justify-content: space-between;
+}
+#job,
+#quants {
+  justify-content: flex-start;
+}
+#hardware,
+#pick,
+#docLink {
+  background: var(--paper);
+  border: 1px solid var(--line);
+  border-radius: 15px;
+  padding: 20px;
+  margin-top: 16px;
+}
+#fit .fields {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(135px, 1fr));
+  gap: 10px;
+  margin: 16px 0;
+}
+.fields input,
+.fields select {
+  width: 100%;
+  display: block;
+  margin-top: 7px;
+}
+#fit #advice {
+  max-width: 670px;
+  margin: 0;
+}
+#machine {
+  border-block: 1px solid var(--line);
+  padding: 13px 0;
+  margin-bottom: 20px;
+  overflow-wrap: anywhere;
+}
+#job {
+  margin-bottom: 14px;
+}
+#job [aria-pressed="true"] {
+  color: var(--paper);
+  background: var(--ink);
+}
+#quants [aria-pressed="true"] {
+  background: #ffe5a1;
+  color: #242420;
+  border-color: #755516;
+}
+#docLink {
+  font-size: 14px;
+  margin: 16px 0 9px;
+  padding: 9px 13px;
+}
+#docLink button {
+  padding: 6px 9px;
+}
+.runner {
+  display: grid;
+  grid-template-columns: minmax(230px, 1.2fr) 2fr 95px 98px;
+  align-items: center;
+  text-align: left;
+  gap: 14px;
+  width: 100%;
+  margin: 9px 0;
+  padding: 14px;
+}
+.runner[aria-pressed="true"] {
+  border: 1px solid var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#fit .modelName small {
+  display: block;
+  font-size: 12px;
+  font-weight: 400;
+  margin: 4px 0 0;
+}
+.track {
+  background: #8882;
+  border-radius: 30px;
+  height: 14px;
+}
+.track i {
+  display: block;
+  height: 100%;
+  background: repeating-linear-gradient(
+    120deg,
+    #f8bb28 0 9px,
+    #ffcf59 9px 18px
+  );
+  border-radius: 30px;
+  transform-origin: left;
+  animation: race 1s ease-out;
+}
+@keyframes race {
+  from {
+    transform: scaleX(0);
+  }
+}
+.range {
+  font-variant-numeric: tabular-nums;
+  text-align: right;
+}
+.good,
+.tight,
+.bad {
+  border-radius: 30px;
+  text-align: center;
+  padding: 6px;
+  color: #234623;
+  background: #d5efc1;
+  font-size: 13px;
+}
+.tight {
+  color: #65460b;
+  background: #ffe5a1;
+}
+.bad {
+  color: #75290f;
+  background: #ffd3c4;
+}
+#pick a {
+  display: inline-block;
+  margin-right: 13px;
+}
+#pick {
+  overflow-wrap: anywhere;
+}
+#pick h4 {
+  margin-bottom: 5px;
+}
+.sample {
+  border-left: 4px solid #edb135;
+  padding: 4px 14px;
+  margin-top: 18px;
+}
+.sample pre {
+  white-space: pre-wrap;
+  margin: 0;
+  font-size: 14px;
+}
+.command {
+  display: grid;
+  grid-template-columns: 93px minmax(0, 1fr) 85px;
+  gap: 12px;
+  align-items: center;
+  margin-top: 10px;
+  font-size: 14px;
+}
+.command code {
+  padding: 10px;
+  background: var(--card);
+  border-radius: 8px;
+  white-space: pre;
+  overflow-x: auto;
+  user-select: all;
+  font-size: 13px;
+}
+#method {
+  margin-top: 18px;
+}
+#method summary {
+  font-weight: bold;
+  cursor: pointer;
+}
+@media (max-width: 1000px) {
+  #cards {
+    grid-template-columns: repeat(3, 1fr);
+  }
+  #cards svg {
+    width: 82px;
+  }
+}
+@media (max-width: 760px) {
+  #cards {
+    grid-template-columns: 1fr;
+    gap: 9px;
+  }
+  #cards button {
+    padding: 3px 10px;
+  }
+  #cards svg {
+    width: 59px;
+  }
+  #cards b {
+    font-size: 18px;
+  }
+  .runner {
+    grid-template-columns: 1fr auto;
+    gap: 9px;
+    padding: 11px;
+  }
+  .runner .track {
+    grid-row: 2;
+  }
+  .runner .range {
+    grid-row: 2;
+  }
+  .runner .modelName {
+    overflow-wrap: anywhere;
+  }
+  .command {
+    grid-template-columns: 1fr auto;
+    gap: 6px;
+  }
+  .command code {
+    grid-row: 2;
+    grid-column: 1/-1;
+  }
+  #fit button {
+    font-size: 13px;
+  }
+  #hardware,
+  #pick {
+    padding: 14px;
+  }
+  #fit .fields {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+  .bar {
+    flex-wrap: wrap;
+  }
+  #fit .ftop {
+    gap: 10px;
+  }
+}
+
+.precision {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(140px, 100%), 1fr));
+  gap: 8px;
+}
+.precision button {
+  background: var(--card);
+  text-align: left;
+}
+.precision button[aria-pressed="true"] {
+  border-color: var(--ink);
+  box-shadow: 0 2px var(--ink);
+}
+#fit .precision small {
+  display: block;
+  margin: 3px 0 0;
+  font-weight: 400;
+  font-size: 12px;
+}
+.docResult {
+  padding: 8px 12px;
+  border-left: 3px solid #efb93b;
+}
+#fit .ftop > * {
+  min-width: 0;
+}
+.track i {
+  transform: none;
+}
+.licWarn,
+.licCustom {
+  display: inline-block;
+  background: #ffdfc4;
+  color: #792e00;
+  border-radius: 6px;
+  padding: 3px 6px;
+  font-size: 12px;
+  font-weight: bold;
+  margin: 4px 6px 2px 0;
+}
+.licCustom {
+  background: #e4defb;
+  color: #392967;
+}
+#fit .modelName b {
+  display: block;
+  overflow-wrap: anywhere;
+}
+#fitCaption {
+  opacity: 0.85;
+}
+#pick details {
+  margin: 10px 0;
+}
+#pick summary {
+  cursor: pointer;
+  font-weight: 600;
+}
+#pick {
+  scroll-margin-top: 20px;
+}
+#fit .precision button {
+  overflow-wrap: anywhere;
+}
+#fit #quants button[hidden] {
+  display: none;
+}
+#detected{margin:14px 0;padding:16px;border-radius:12px;background:#ffe8ad;color:#201e17;overflow-wrap:anywhere}
+#detected button{border-color:#8f7738;margin:5px}
+#liveState{margin-top:12px;font-size:14px;font-weight:bold}
+#hardware .updatedHint{outline:2px solid #e3a62e}

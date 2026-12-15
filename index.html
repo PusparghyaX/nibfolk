@@ -1,0 +1,57 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>nibfolk · Local browser tools</title>
+<link rel=stylesheet href="web/style.css">
+<link rel="stylesheet" href="modules/fitcheck/style.css">
+<link rel=stylesheet href="modules/diffy/style.css">
+<header><strong><i>••</i> nibfolk</strong><span class=privacy>● &nbsp; Processed locally</span><button id=settings aria-label=Settings>⚙</button><button class=dark id=get>Get the extension ↗</button></header>
+<main><h1>Little creatures. Useful jobs.</h1>
+<div id=cards></div>
+<section id=diffy hidden></section>
+<section id="fit" hidden>
+<div class="ftop"><div><h2>FITCHECK</h2><p>Which models fit your machine? · December 2026 catalog</p></div><button id="rescan">Scan again</button></div>
+<div id="detected" hidden role="status"><b>Browser hardware hints changed</b><p id="changeText"></p><small>Your confirmed settings are still active.</small> <button id="reviewChanges">Preview changes</button> <button id="keepMachine">Keep my settings</button></div>
+<form id="hardware">
+<div class="ftop"><b>1 &nbsp; Confirm your machine</b><select id="preset" aria-label="Hardware preset"><option value="">Manual settings</option><option value="m4">M4 Air · 16 GB</option><option value="cpu">CPU · 16 GB</option><option value="gpu">Discrete GPU · 12 GB</option></select></div>
+<p id="scanInfo" role="status"></p>
+<div class="fields">
+<label>Memory type<select id="kind"><option value="cpu">CPU only</option><option value="shared">Unified GPU</option><option value="gpu">Discrete GPU</option></select></label>
+<label>RAM · GB<input type="number" id="ram" min="1" max="4096" step="any" required></label>
+<label>Logical cores<input type="number" id="cores" min="1" max="4096" required></label>
+<label>GPU / chip<input id="chip" maxlength="100" placeholder="Optional"></label>
+<label id="vfield" hidden>VRAM · GB<input type="number" id="vram" min="0.5" max="1024" step="any"></label>
+<label>Bandwidth · GB/s<input type="number" id="bw" min="1" max="50000" step="any" required></label>
+<label>Reserved · GB<input type="number" id="reserve" min="0" max="4096" step="any" required></label>
+</div>
+<div class="ftop"><small id="advice"></small><button type="button" id="cancelMachine" hidden>Cancel</button><button class="dark" id="confirm">Confirm &amp; compare →</button></div>
+<div id="liveState" role="status"></div></form>
+<div id="fitResults" hidden>
+<div class="ftop" id="machine"><b id="summary"></b><button id="editMachine">Edit machine</button></div>
+<div id="job"></div>
+<div class="ftop"><div id="quants"></div><label>Context <select id="ctx" aria-label="Context tokens"></select></label></div>
+<div id="docLink"><span id="docCount"></span> <button id="openLean">Open leantext ↗</button></div>
+<div class="ftop"><h3 id="raceTitle"></h3><button id="race">Replay race</button></div>
+<p id="fitCaption" aria-live="polite"></p><div id="runners"></div>
+<div id="pick"></div>
+<details id="method"><summary>How the estimates work</summary><p>Q4 includes MXFP4 and UD-Q4_K_M where indicated. These are distinct encodings. The row shows the actual file format. Only available formats appear for each model. Local attention uses its sliding window and shared layers reuse cache. Hybrid models include a fixed state estimate. Runtimes allocating full caches may need more.</p><p>Fit covers the selected weights, a vision projector where applicable, an estimated 16-bit KV cache and any recurrent state and runtime overhead of 0.75 GiB or 8% of weights, whichever is larger. The model’s context limit caps the allocation. The reserve leaves room for other work. Fits uses up to 85% of the remaining pool, Tight uses the rest. A discrete GPU is checked for full offload only. RAM and VRAM are never added together.</p>
+<p>Decode speed assumes one stream. Dense models read one set of weights per token. MoE traffic scales with the active parameter share, with additional efficiency multipliers of 0.55–0.85 for routing. We multiply bandwidth by an assumed efficiency range (CPU 22–48%, unified GPU 40–68%, Apple M4 with Metal 68–92%, discrete GPU 45–75%) and divide by model bytes plus the cache read. For a short-context comparison, see a <a href="https://llamaperf.com/model/qwen2-5-coder" target="_blank" rel="noreferrer">reported M4 Mac mini result</a>. Sustained Air speeds may differ. These are rough planning estimates. Cores and GPU names are descriptive. Compute limits, prompt processing, image encoding, thermal throttling and runtime settings can substantially change results. Embeddings use a separate memory-pass proxy because they do not generate text.</p>
+<p>Document counts use leantext estimates. Generative models reserve 512 tokens for a reply. Prompt overhead, image tokens and tokenizer differences can reduce room further. Samples are handwritten illustrations, not model evaluations. No models are downloaded or run here. Only commands you run separately can download weights.</p></details>
+</div><p id="fitStatus" role="status"></p></section>
+<section id=desk>
+<nav><button>StripSafe</button><button>leantext</button><button>Compress &amp; Protect</button></nav>
+<div class=grid>
+<article><div class=row>Input <button id=example>Try sample</button><button id=upload>↑ Open file</button><input type=file id=file hidden></div>
+<textarea id=src spellcheck=false placeholder="Paste text or drop a file here…"></textarea>
+<div class=row><small id=meter>Text, HTML, PDF or image</small><button id=wipe>Clear</button></div></article>
+<article><div class=row><span id=title>Protected text</span><button id=copy>Copy</button><button id=save>↓ Save</button></div>
+<textarea id=out readonly spellcheck=false placeholder="Your result will appear here."></textarea>
+<div id=receipt role=status></div></article></div>
+<div class=bar><label style="font-size:13px"><input id=ops type=checkbox checked> Extra log masking</label><button id="checkDoc" hidden>Check model fit →</button><button id=restore>↶ Restore reply</button><button id=run class=dark>Protect text →</button></div>
+<div id=details></div></section>
+<section id=finder hidden><h2>What are you looking for?</h2><p id=hint>Try the sample tabs below. Searching your own browser requires the extension.</p><input id=query placeholder="Try “the Stripe docs”"><div id=results></div><button id=enable>Enable THERE!</button></section>
+<footer><button id=browserFinder hidden>THERE! · Browser search</button><a href=trust.html>Privacy</a> · <a href=https://github.com/shouvik12/stackstrip>StackStrip ↗</a> · <a href=https://github.com/shouvik12/leantext>leantext ↗</a><span>0.5.0 preview · Apache-2.0</span></footer>
+</main>
+<dialog id=prefs><form method=dialog><button style="float:right">Close ×</button></form><h2>Settings</h2>
+<label><input type=checkbox id=night> Dark theme</label><p>Import .stackstrip.json rules</p><input type=file id=rules accept=.json><p id=info></p>
+<p>⌘ / Ctrl + Enter runs the selected tool.</p><p>THERE! uses Alt + Space. Change it at chrome://extensions/shortcuts.</p>
+<button id="forgetMachine">Forget FITCHECK machine</button><button id=guard>Enable AI paste &amp; file review</button><button id=clear>Clear everything</button></dialog>
+<dialog id=install><form method=dialog><button>Close ×</button></form><h2>Install the preview</h2><p>In Chrome, visit chrome://extensions, enable Developer mode and choose Load unpacked. Select the extracted nibfolk folder.</p><p>Open nibfolk from the toolbar and enable AI review in Settings or select THERE! in the footer to grant finder access.</p></dialog>
+<script src=vendor/diffy/diff.min.js></script><script src=vendor/engine.js></script><script src=vendor/tesseract.min.js></script><script src=modules/there/match.js></script><script type=module src=web/app.js></script></html>

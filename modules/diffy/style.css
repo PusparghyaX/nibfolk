@@ -1,0 +1,31 @@
+@media(min-width:761px){#cards{grid-template-columns:repeat(4,1fr);gap:12px}#cards b{font-size:clamp(17px,2vw,23px)}#cards span{font-size:13px}#cards svg{width:34%}}
+@media(min-width:761px) and (max-width:925px){#cards{grid-template-columns:repeat(2,1fr)}#cards svg{width:70px}}
+#cards button:nth-child(3){background:#e2d8ff}#cards button:nth-child(4){background:#b2ede3}
+#diffy .bar,#diffy .row{flex-wrap:wrap}
+#diffy select{background:var(--card);color:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit}
+#diffy .bar b{font-size:21px;letter-spacing:-.6px}
+#diffy label,#diffy small{font-size:13px}
+#diffy textarea{height:142px;font:14px/1.6 monospace}
+#diffy article{overflow-wrap:anywhere}
+#dReport{padding:0 20px 20px;overflow-wrap:anywhere}
+#dReport:empty,#dVisual:empty{display:none}
+#dSummary{font-weight:bold;line-height:1.6}
+#dSummary button{margin:5px}
+#dVisual{margin:12px 0}
+#diffy .dPair{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+#diffy iframe,#diffy canvas{width:100%;border:0;display:block;min-width:0}
+#diffy iframe{height:220px;background:white}
+#diffy .dSplit{position:relative;margin-top:10px;--cut:50%;isolation:isolate}
+#diffy .dSplit>*:nth-child(2){position:absolute;inset:0;clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#diffy .dSplit span{position:absolute;left:var(--cut);top:0;height:100%;border-right:3px solid #ed516c}
+#diffy input[type=range]{width:100%;accent-color:#14776b}
+#dRows{max-height:540px;overflow:auto;border-radius:10px}
+#dRows .dPair>div{min-width:0;font:13px/1.6 monospace;white-space:pre-wrap;padding:10px;border-bottom:1px solid var(--line)}
+#dRows .dPair:not(.same)>div:not(:empty):first-child{background:#fa64641c;border-left:3px solid #e56262}
+#dRows .dPair:not(.same)>div:not(:empty):last-child{background:#58c99224;border-left:3px solid #2fad83}
+#dRows .same{opacity:.72}
+#dRows .dMeta{padding:7px 10px;background:#eeae311f;font:bold 13px Arial}
+#dRows mark{background:#ffdf7d;color:#241e14;border-radius:3px}
+#diffy .dFile{display:block;height:140px;border:1px dashed var(--line);margin-top:15px;text-align:center;padding:12px}
+#diffy .dFile canvas{height:100%;object-fit:contain}
+#diffy [hidden]{display:none!important}
