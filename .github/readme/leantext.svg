@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 128" width="136" height="128" role="img" aria-label="leantext, a green creature munching a page">
+<style>
+.bob{animation:bob 3s ease-in-out infinite;animation-delay:-0.6s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-0.9s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.bob,.eyes{animation:none}}
+</style>
+<rect x="2" y="2" width="132" height="124" rx="28" fill="#fbf3dc" stroke="#90ca63" stroke-width="3"/>
+<g transform="translate(8 10)"><g class="bob"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#90ca63" d="M10 80Q10 59 26 52Q20 31 43 30Q53 3 75 24Q104 17 99 46Q119 58 106 82Q95 101 32 95Q14 94 10 80Z"/><path fill="#232320" d="M40 64q18 4 38-1Q62 96 40 64Z"/><path fill="white" d="M45 68l28-4 12 30-30 4Z"/><path d="M55 76l14-2m-11 9 14-2"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g>
+</svg>

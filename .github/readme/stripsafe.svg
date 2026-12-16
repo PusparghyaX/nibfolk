@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 128" width="136" height="128" role="img" aria-label="StripSafe, an orange creature wearing a mask and holding a shield">
+<style>
+.bob{animation:bob 3s ease-in-out infinite;animation-delay:-0.0s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-0.0s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.bob,.eyes{animation:none}}
+</style>
+<rect x="2" y="2" width="132" height="124" rx="28" fill="#fbf3dc" stroke="#ff724a" stroke-width="3"/>
+<g transform="translate(8 10)"><g class="bob"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ff724a" d="M18 82Q10 58 26 36L24 13Q39 13 50 26Q64 22 75 26L95 12L92 39Q110 66 97 84Q86 100 43 96Q24 95 18 82Z"/><rect x="27" y="40" width="65" height="28" rx="14" fill="#242320"/><path d="M51 76q7 6 13 0"/><path fill="white" d="M81 68l16-6 16 6q1 21-16 29-17-8-16-29Z"/><path d="M90 77l5 5 10-11"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g>
+</svg>

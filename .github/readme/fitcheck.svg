@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 128" width="136" height="128" role="img" aria-label="FITCHECK, a yellow creature with ruler marks">
+<style>
+.bob{animation:bob 3s ease-in-out infinite;animation-delay:-1.2s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-1.8s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.bob,.eyes{animation:none}}
+</style>
+<rect x="2" y="2" width="132" height="124" rx="28" fill="#fbf3dc" stroke="#ffd251" stroke-width="3"/>
+<g transform="translate(8 10)"><g class="bob"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ffd251" d="M22 82Q10 69 20 42Q26 18 57 20Q90 16 99 47L100 78Q98 96 78 95H33Q24 94 22 82Z"/><path d="M22 38Q51 22 95 36L98 25Q57 11 21 26Z" fill="#fff7da"/><path d="M35 23v7m12-9v5m12-6v8m12-6v5m11-4v7M51 65q7 6 14 0"/><rect x="13" y="75" width="95" height="18" rx="5" fill="white"/><path d="M25 76v8m11-8v4m12-4v8m12-8v4m12-4v8m12-8v4m12-4v8"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g>
+</svg>
