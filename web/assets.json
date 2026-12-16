@@ -1,4 +1,5 @@
 [
+  ".pushcheckignore",
   "LICENSE",
   "README.md",
   "core/folk.js",
@@ -27,6 +28,7 @@
   "modules/pushcheck/style.css",
   "modules/pushcheck/ui.js",
   "modules/stripsafe/index.js",
+  "modules/stripsafe/sample.js",
   "notices/pdfjs",
   "notices/pyodide",
   "notices/tesseract",

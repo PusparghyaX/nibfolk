@@ -13,7 +13,7 @@
   &nbsp;·&nbsp; <a href="https://shouvik12.github.io/nibfolk/trust.html">What stays on your device</a>
 </p>
 
-<p align="center"><sub>v0.7.1 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
+<p align="center"><sub>v0.7.2 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
 
 ---
 
@@ -52,15 +52,15 @@ This is a developer preview, so it isn't on the Chrome Web Store yet. Installing
 **1. Download and extract**
 
 1. Open the [nibfolk website](https://shouvik12.github.io/nibfolk/), click **Chrome extension** at the top, then **Download extension ZIP**.
-2. Save `nibfolk-chrome-0.7.1.zip` in Downloads.
-3. Extract it into its own folder named `nibfolk-chrome-0.7.1`. The files sit at the root of the archive, so don't extract it straight into Downloads.
+2. Save `nibfolk-chrome-0.7.2.zip` in Downloads.
+3. Extract it into its own folder named `nibfolk-chrome-0.7.2`. The files sit at the root of the archive, so don't extract it straight into Downloads.
 
 macOS (Terminal):
 
 ```bash
 cd ~/Downloads
-mkdir -p nibfolk-chrome-0.7.1
-unzip nibfolk-chrome-0.7.1.zip -d nibfolk-chrome-0.7.1
+mkdir -p nibfolk-chrome-0.7.2
+unzip nibfolk-chrome-0.7.2.zip -d nibfolk-chrome-0.7.2
 ```
 
 If Finder already extracted it into a folder, use that folder. **Windows:** right-click the ZIP, choose **Extract All** and pick a dedicated folder. **Linux:** use your archive manager, or `unzip -d` as above.
@@ -70,7 +70,7 @@ If Finder already extracted it into a folder, use that folder. **Windows:** righ
 1. Open desktop Chrome and go to `chrome://extensions`.
 2. Turn on **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`.
-4. Check that nibfolk **0.7.1** appears and is enabled. If an older unpacked version is installed, disable it while you test.
+4. Check that nibfolk **0.7.2** appears and is enabled. If an older unpacked version is installed, disable it while you test.
 5. Click the puzzle-piece icon in the toolbar and pin nibfolk.
 
 Keep the extracted folder where it is while the extension is installed. This build is for desktop Chrome. Safari can use the website but can't install the extension.
@@ -197,6 +197,8 @@ node pushcheck.mjs /path/to/repository
 
 It asks Git for tracked files plus untracked, non-ignored files, runs the same checks, adds `git diff --check`, prints a Markdown report and exits with status 2 when blockers remain. It never modifies the target repository.
 
+**Intentional fixtures?** For detector fixtures or committed third-party sources, add a root `.pushcheckignore` using the same path-pattern syntax as `.gitignore`. Matching files are excluded from the content and repository-hygiene checks, and the report shows how many were excluded. It can't suppress tracked `.env` detection or file-size blockers. Keep exclusions narrow: don't ignore a whole test tree just to hide a real focused test or credential. nibfolk's own `.pushcheckignore` is a working example.
+
 </details>
 
 <details>
@@ -213,6 +215,7 @@ node tests/fitcheck.mjs         # variants, thresholds and cache arithmetic
 node tests/diffy.mjs
 node tests/pushcheck.mjs
 node tests/pushcheck-cli.mjs
+node tests/pushcheck-self.mjs   # PUSHCHECK scans nibfolk itself: no blockers, exclusions reported
 ```
 
 Browser tests need Python Playwright and its Chromium build (set `CHROMIUM` to use a different executable):
@@ -231,6 +234,7 @@ The playground has been tested in Chromium with HTML, text and scanned PDFs, PNG
 
 ## Recent adventures
 
+- **0.7.2** PUSHCHECK stops flagging nibfolk's own test fixtures, and a `.pushcheckignore` file lets you exclude intentional fixtures and vendored code from your scans.
 - **0.7** PUSHCHECK joins the crew. THERE!, the tab finder, retires after finding out Chrome already finds your tabs.
 - **0.6.1** StripSafe learns to hide S3 buckets, snapshot indexes and trace IDs.
 - **0.5** DIFFY arrives. FITCHECK learns to read your hardware, the extension ZIP downloads straight from the website, and Apple chip profiles (M1 Pro, base M5) land.

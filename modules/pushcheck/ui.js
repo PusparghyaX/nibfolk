@@ -41,7 +41,7 @@ export function pushcheck(root){
     <div id="pcProgress" role="status"></div>
     <div id="pcReport" hidden>
       <div class="pcsummary"><div><span id="pcVerdict"></span><h3 id="pcHeading"></h3><p id="pcMeta"></p></div><div class="pcnumbers"><b id="pcBlocks"></b><b id="pcReviews"></b><b id="pcPasses"></b></div></div>
-      <div class="pcscope"><b>What this check knows</b><span>It scans selected files and visible .gitignore rules. It cannot reliably know staged/tracked state or run tests from a web page.</span></div>
+      <div class="pcscope"><b>What this check knows</b><span>It scans selected files and visible .gitignore rules. Optional .pushcheckignore patterns exclude intentional fixtures and bundled code from content checks. It cannot reliably know staged/tracked state or run tests from a web page.</span></div>
       <div class="pcfilters"><button data-filter="all" class="on">All findings</button><button data-filter="block">Blockers</button><button data-filter="review">Review</button><button data-filter="pass">Passed</button><span></span><button id="pcCopy">Copy report</button><button id="pcSave">Save .md</button><button id="pcClear">Clear</button></div>
       <div id="pcFindings"></div>
       <details class="pclimits"><summary>Limits of this browser check</summary><ul id="pcLimits"></ul><p>For exact Git state, also run <code>git status --short</code>, <code>git diff --check</code>, <code>git ls-files .env</code> and your project test command.</p></details>
@@ -63,7 +63,7 @@ export function pushcheck(root){
     const labels={block:['BLOCK PUSH','Fix blockers before pushing'],review:['REVIEW','Check these items before pushing'],ready:['LOOKS READY','No blockers in the browser scan']}
     $('pcVerdict').className=status;$('pcVerdict').textContent=labels[status][0]
     $('pcHeading').textContent=labels[status][1]
-    $('pcMeta').textContent=`${repoName} · ${result.files} files · ${formatBytes(result.bytes)} scanned`
+    $('pcMeta').textContent=`${repoName} · ${result.files} files${result.excluded?` · ${result.excluded} excluded`:''} · ${formatBytes(result.bytes)} selected`
     $('pcBlocks').innerHTML=`${blocks}<small>block</small>`
     $('pcReviews').innerHTML=`${reviews}<small>review</small>`
     $('pcPasses').innerHTML=`${result.passes.length}<small>passed</small>`

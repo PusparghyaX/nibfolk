@@ -37,6 +37,28 @@ assert.equal(ready.status,'ready')
 assert.equal(ready.counts.block,0)
 assert.equal(ready.counts.review,0)
 
+const scoped=scanRepo([
+  file('.gitignore','.env\nnode_modules/\ndist/\nbuild/\ncoverage/\n.DS_Store\n__pycache__/'),
+  file('.pushcheckignore','fixtures/\nscanner-fixture.js\n'),
+  file('README.md','# Scoped'),file('LICENSE','MIT'),
+  file('fixtures/fake.js','test.only("fixture",()=>{}); const token="sk-example-abcdefghijklmnopqrstuvwxyz123456"'),
+  file('scanner-fixture.js','test.only("fixture",()=>{})'),
+  file('tests/real.test.js','test.only("real",()=>{ console.log("normal test output") })'),
+],{scanSecrets:secretScan})
+assert.equal(scoped.excluded,2)
+assert.equal(scoped.counts.block,1)
+assert(scoped.findings.some(item=>item.rule==='focused-test'&&item.file==='tests/real.test.js'))
+assert(!scoped.findings.some(item=>item.rule==='debug-output'&&item.file==='tests/real.test.js'))
+assert(!scoped.findings.some(item=>item.file.startsWith('fixtures/')||item.file==='scanner-fixture.js'))
+assert(markdownReport(scoped,'scoped').includes('2 excluded'))
+
+const cannotHideTrackedEnv=scanRepo([
+  file('.gitignore','.env\nnode_modules/\ndist/\nbuild/\ncoverage/\n.DS_Store\n__pycache__/'),
+  file('.pushcheckignore','.env\n'),file('README.md','# Safe'),file('LICENSE','MIT'),
+  {...file('.env','API_KEY=real-looking-secret-123456'),tracked:true},
+],{scanSecrets:secretScan})
+assert(cannotHideTrackedEnv.findings.some(item=>item.rule==='env-tracked'))
+
 const missing=scanRepo([file('.env','PASSWORD=real-password-123456'),file('app.py','print("debug")')],{scanSecrets:secretScan})
 assert(missing.findings.some(item=>item.rule==='env-not-ignored'))
 assert(missing.findings.some(item=>item.rule==='missing-gitignore'))
@@ -55,4 +77,4 @@ assert(!isTextCandidate('large.js',2_000_000))
 
 const generated=scanRepo([file('.gitignore',''),file('README.md','# x'),file('LICENSE','MIT'),file('node_modules/a/a.js','x'),file('node_modules/b/b.js','x')])
 assert.equal(generated.findings.filter(item=>item.rule==='generated-tree').length,1)
-console.log('PASS: blockers, reviews, passes, secrets, gitignore rules, reports, text selection and generated-folder grouping')
+console.log('PASS: blockers, reviews, passes, secrets, gitignore and pushcheckignore rules, reports, text selection and generated-folder grouping')

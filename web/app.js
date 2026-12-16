@@ -5,6 +5,7 @@ import {draw} from '../core/folk.js'
 import {pref} from '../core/storage.js'
 import {clean} from '../modules/leantext/index.js'
 import {protect,restore} from '../modules/stripsafe/index.js'
+import {htmlSample,textSample} from '../modules/stripsafe/sample.js'
 const $=id=>document.getElementById(id),ext=location.protocol==='chrome-extension:',src=$('src'),out=$('out'),status=$('receipt')
 let mode=0,file,rules=await pref('rules')||{},keep=[],raw='',stats='',busy=false
 const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push']]
@@ -33,7 +34,7 @@ select(0)
 src.oninput=()=>{fit.document(null);file=null;reset();$('meter').textContent=src.value.length+' characters'}
 $('wipe').onclick=()=>{src.value='';src.oninput()}
 $('example').onclick=()=>{
- src.value=mode?'<main><h1>Acme incident report</h1>\n<p>Contact dev@acme.example about a timeout on db.acme.internal at 10.1.2.3.</p><div hidden>Internal navigation</div></main>':'09:41:07 ERROR  Connection timed out\n\nHost: db.acme.internal:5432\nClient: 10.1.2.3\nOwner: dev@acme.example\npassword=demoOnly123456\n\nRetrying db.acme.internal…'
+ src.value=mode?htmlSample:textSample
  src.oninput();execute()
 }
 async function attach(f){
@@ -139,7 +140,7 @@ $('downloadExt').onclick=async()=>{
   const zip=zipSync(files,{level:0})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
-  a.download='nibfolk-chrome-0.7.1.zip'
+  a.download='nibfolk-chrome-0.7.2.zip'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   note.textContent='ZIP ready. Check Downloads, then follow the steps below.'

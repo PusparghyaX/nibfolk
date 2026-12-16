@@ -17,11 +17,14 @@ try:
     with TemporaryDirectory() as temp:
         fixture = Path(temp) / 'corp-example'
         (fixture / 'src').mkdir(parents=True)
+        (fixture / 'fixtures').mkdir()
         (fixture / '.gitignore').write_text('node_modules/\ndist/\n')
+        (fixture / '.pushcheckignore').write_text('fixtures/\n')
         (fixture / 'README.md').write_text('# Example\n')
         (fixture / 'LICENSE').write_text('Apache-2.0\n')
         (fixture / '.env').write_text('API_KEY=demo-secret-value-123456\n')
         (fixture / 'src/app.js').write_text('<<<<<<< HEAD\nconsole.log("one")\n=======\nconsole.log("two")\n>>>>>>> branch\n')
+        (fixture / 'fixtures/detectors.js').write_text('test.only("fixture",()=>{}); const token="sk-example-abcdefghijklmnopqrstuvwxyz123456"\n')
         with sync_playwright() as pw:
             browser = pw.chromium.launch(executable_path=os.getenv('CHROMIUM'), args=['--no-sandbox'])
             page = browser.new_page()
@@ -42,6 +45,8 @@ try:
             page.locator('#pcFolder').set_input_files(str(fixture))
             page.wait_for_function("document.querySelector('#pcVerdict').textContent === 'BLOCK PUSH'")
             assert page.locator('.pcfinding code').filter(has_text='.env').count() >= 1
+            assert '1 excluded' in page.locator('#pcMeta').inner_text()
+            assert page.locator('.pcfinding code').filter(has_text='fixtures/detectors.js').count() == 0
             assert 'Nothing is uploaded' in page.locator('#pcDrop').inner_text()
             assert not errors, errors
             browser.close()

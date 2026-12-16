@@ -1,6 +1,6 @@
 {
   "name": "nibfolk",
-  "version": "0.7.1",
+  "version": "0.7.2",
   "manifest_version": 3,
   "incognito": "not_allowed",
   "description": "Five local developer utilities: protect text, clean documents, fit local models, compare changes and check repositories.",

@@ -1,0 +1,16 @@
+# Intentional detector fixtures and bundled third-party sources.
+# These paths still receive tracked .env and file-size safety checks.
+vendor/
+tests/fixtures/
+tests/operational.mjs
+tests/storage.mjs
+tests/pushcheck.mjs
+tests/pushcheck-cli.mjs
+tests/pushcheck-browser.py
+modules/pushcheck/engine.mjs
+modules/pushcheck/ui.js
+modules/stripsafe/sample.js
+pushcheck.mjs
+start.py
+# README banner: shows made-up secrets being masked.
+.github/readme/banner.svg
