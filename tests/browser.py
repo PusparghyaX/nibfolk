@@ -1,6 +1,7 @@
+import os
 from playwright.sync_api import sync_playwright
 with sync_playwright() as s:
- b=s.chromium.launch(args=['--no-sandbox'])
+ b=s.chromium.launch(executable_path=os.getenv('CHROMIUM'),args=['--no-sandbox'])
  p=b.new_page();p.on('pageerror',lambda x:print(x))
  p.set_content('<textarea></textarea><input type=file><button style="margin-top:2000px">Cancel subscription</button>')
  p.evaluate("window.chrome={runtime:{id:'fixture',sendMessage:async m=>{window.last=m;return []}}}")

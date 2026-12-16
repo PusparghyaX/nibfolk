@@ -355,3 +355,17 @@
 #detected button{border-color:#8f7738;margin:5px}
 #liveState{margin-top:12px;font-size:14px;font-weight:bold}
 #hardware .updatedHint{outline:2px solid #e3a62e}
+#autoFit{padding:18px 20px;border:1px solid var(--line);background:var(--paper);border-radius:15px;margin:14px 0}
+#autoFit p{margin:6px 0 14px;overflow-wrap:anywhere}
+#memoryQuick{font-size:14px}
+#memorySizes{display:flex;flex-wrap:wrap;gap:7px;margin-top:12px}
+#memorySizes button{background:var(--card);padding:9px 13px}
+#memorySizes .suggested,#memorySizes button:hover{background:#e2d8ff;color:#242420}
+#install{line-height:1.5;width:min(520px,94vw);max-height:88vh;overflow:auto}
+#install li{margin:8px 0}
+#install #safariNote{padding:12px;background:#ffe5a1;border-radius:9px;color:#242420}
+#fit [hidden]{display:none!important}
+#appleChoice{border-left:4px solid #9272d4;padding:12px 16px;margin-top:12px}
+#appleChoice span{font-size:14px}
+#appleOptions{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+#appleOptions [aria-pressed=true]{background:#e2d8ff;color:#242420}

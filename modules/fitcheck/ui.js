@@ -37,6 +37,8 @@ export function fitter(goLean) {
   function advise() {
     const gpu = $("kind").value === "gpu";
     $("vfield").hidden = !gpu;
+    $("ram").required = !gpu;
+    $("ram").placeholder = gpu ? "Optional" : "";
     $("vram").required = gpu;
     $("vram").disabled = !gpu;
     $("advice").textContent =
@@ -70,26 +72,117 @@ export function fitter(goLean) {
       .map((k) => labels[k] + " " + baseline[k] + " → " + latest[k])
       .join(" · ");
   }
+  const auto = $("autoFit");
+  const appleProfiles = {
+    m1pro: {chip: "Apple M1 Pro", bw: 200},
+    m4: {chip: "Apple M4", bw: 120},
+    m5: {chip: "Apple M5", bw: 153},
+  };
+  function profileFor(chip) {
+    return Object.values(appleProfiles).find(p =>
+      p.chip.toLowerCase() === chip.trim().replace(/^(?:apple\s+)?(?=m\d)/i, "Apple ").toLowerCase());
+  }
+  let pickedChip = "";
+  function chipOptions() {
+    const generic = latest.chip === "Apple GPU" || (!latest.chip && /Mac/.test(navigator.platform));
+    $("appleChoice").hidden = !generic || !form.hidden || !!profileFor(saved?.chip || "");
+    for (const b of $("appleOptions").children)
+      b.setAttribute("aria-pressed", b.dataset.chip === pickedChip);
+  }
+  for (const profile of Object.values(appleProfiles)) {
+    const b = add($("appleOptions"), "button", profile.chip);
+    b.dataset.chip = profile.chip;
+    b.onclick = async () => {
+      pickedChip = profile.chip;
+      if (saved) {
+        fill({...saved, ...profile, kind:"shared"});
+        form.requestSubmit();
+      } else autoPreview();
+    };
+  }
+  function chipName(info) {
+    const parts = [info?.description, info?.device, info?.vendor, info?.architecture]
+      .map(x => String(x || "").trim()).filter(Boolean);
+    const apple = parts.find(x => /\bapple\b/i.test(x));
+    if (apple) {
+      const model = parts.join(" ").match(/\bM\d+(?:\s+(?:Pro|Max|Ultra))?\b/ig)?.sort((a,b)=>b.length-a.length);
+      return model ? "Apple " + model[0].replace(/^m/, "M") : "Apple GPU";
+    }
+    return [...new Map(parts.map(x => [x.toLowerCase(), x])).values()]
+      .filter(x => !parts.some(y => y.length > x.length && y.toLowerCase().includes(x.toLowerCase())))
+      .join(" ").slice(0, 100);
+  }
+  function automatic(h) {
+    const apple = /^Apple\b/i.test(h.chip);
+    const discrete = /\b(nvidia|geforce|quadro|rtx|gtx|radeon rx)\b/i.test(h.chip);
+    const kind = apple ? "shared" : discrete ? "gpu" : "cpu";
+    const bw = profileFor(h.chip)?.bw ?? defaults[kind][0];
+    return { ...h, kind, bw, reserve: discrete || !h.ram || h.ram <= 4 ? 1 : 4 };
+  }
+  function chooseMemory(value) {
+    const gpu = $("kind").value === "gpu";
+    $(gpu ? "vram" : "ram").value = value;
+    $("reserve").value = gpu || value <= 4 ? 1 : 4;
+    dirty = true;
+    form.requestSubmit();
+  }
+  for (const n of [4, 8, 12, 16, 24, 32, 48, 64, 96, 128]) {
+    const btn = add($("memorySizes"), "button", n + " GB");
+    btn.onclick = () => chooseMemory(n);
+  }
+  const other = add($("memorySizes"), "button", "Other…");
+  other.onclick = () => {
+    $("manualFit").click();
+    $($("kind").value === "gpu" ? "vram" : "ram").focus();
+  };
+  $("manualFit").onclick = () => {
+    dirty = true;
+    auto.hidden = true;
+    form.hidden = false;
+    $("appleChoice").hidden = true;
+    $("scanInfo").textContent = hintLine();
+    preview();
+  };
+  function autoPreview() {
+    chipOptions();
+    const values = automatic({...latest, chip:pickedChip || latest.chip});
+    fill(values);
+    const gpu = values.kind === "gpu";
+    const ready = !gpu && !!values.ram;
+    $("autoTitle").textContent = ready ? "Estimated from your browser" :
+      gpu ? "How much video memory does your GPU have?" : "How much RAM does your device have?";
+    $("autoDetails").textContent = [
+      values.chip,
+      values.cores && values.cores + " logical cores",
+      {shared:"Unified memory", cpu:"CPU estimate", gpu:"Dedicated graphics"}[values.kind],
+      values.bw + (profileFor(values.chip) ? " GB/s peak" : " GB/s assumed")
+    ].filter(Boolean).join(" · ");
+    $("memoryQuick").hidden = false;
+    $("memoryQuestion").textContent = ready
+      ? "Browser estimate ≈ " + values.ram + " GB. Select your actual RAM to remember it."
+      : gpu ? "VRAM is hidden. Choose once to see model estimates." :
+      "Your browser hides RAM. Choose once to remember it on this device.";
+    for (const button of $("memorySizes").children)
+      button.classList.toggle("suggested", ready && parseInt(button.textContent) === values.ram);
+    $("manualFit").disabled = false;
+    if (ready) preview();
+    else { ++cycle; results.hidden = true; }
+  }
   async function inspect(first = false) {
     const id = ++scanId;
     const hints = {
-      ram: navigator.deviceMemory || "",
+      ram: navigator.deviceMemory >= 1 ? navigator.deviceMemory : "",
       cores: navigator.hardwareConcurrency || "",
       chip: "",
     };
     if (first) {
-      form.hidden = false;
-      results.hidden = true;
       dirty = false;
+      form.hidden = results.hidden = true;
+      auto.hidden = false;
       $("preset").value = "";
-      fill({
-        kind: "cpu",
-        ...hints,
-        bw: 50,
-        reserve: hints.ram && hints.ram <= 4 ? 1 : 4,
-      });
-      $("scanInfo").textContent = "Checking browser hardware hints…";
-      preview();
+      $("autoTitle").textContent = "Checking your machine…";
+      $("autoDetails").textContent = "";
+      $("manualFit").disabled = $("memoryQuick").hidden = true;
     }
     try {
       const adapter = await Promise.race([
@@ -97,16 +190,14 @@ export function fitter(goLean) {
         new Promise((r) => setTimeout(r, 1800)),
       ]);
       const info = adapter?.info || (await adapter?.requestAdapterInfo?.());
-      hints.chip = [
-        info?.vendor,
-        info?.architecture,
-        info?.description || info?.device,
-      ]
-        .filter(Boolean)
-        .join(" ");
+      hints.chip = chipName(info);
     } catch {}
     if (id !== scanId) return;
     latest = hints;
+    if (!saved && !dirty && !auto.hidden) {
+      autoPreview();
+      return;
+    }
     if (saved) {
       // Establish a baseline when upgrading from an older build or when a hint first appears.
       let added = false;
@@ -117,6 +208,7 @@ export function fitter(goLean) {
         }
       if (added) await pref("fitHints", baseline);
       notice();
+      chipOptions();
     }
     if (!form.hidden && !dirty) {
       $("scanInfo").textContent = hintLine();
@@ -141,10 +233,19 @@ export function fitter(goLean) {
     dirty = false;
     const values = { ...saved };
     const changed = differences();
-    if (useChanges) for (const k of changed) values[k] = latest[k];
+    if (useChanges) {
+      if (changed.includes("chip")) {
+        const profile = automatic(latest);
+        values.kind = profile.kind;
+        values.bw = profile.bw;
+        values.reserve = profile.reserve;
+      }
+      for (const k of changed) values[k] = latest[k];
+    }
     $("preset").value = "";
     fill(values);
     form.hidden = false;
+    $("appleChoice").hidden = true;
     $("scanInfo").textContent =
       useChanges && changed.length
         ? "Previewing changed browser hints. Check highlighted fields before saving."
@@ -183,6 +284,13 @@ export function fitter(goLean) {
       return;
     }
     dirty = true;
+    if (p === "m1pro" || p === "m5") {
+      const ram = Number($("ram").value) || "";
+      fill({...appleProfiles[p], kind:"shared", ram, cores:latest.cores, reserve:ram && ram<=4?1:4});
+      $("scanInfo").textContent = "Chip selected. Check your installed RAM before saving.";
+      preview();
+      return;
+    }
     fill(
       p === "m4"
         ? {
@@ -217,6 +325,14 @@ export function fitter(goLean) {
     if (e.target.id === "preset") return;
     dirty = true;
     $("preset").value = "";
+    if (e.target.id === "chip") {
+      const profile = profileFor(e.target.value);
+      if (profile) {
+        $("kind").value = "shared";
+        $("bw").value = profile.bw;
+        advise();
+      }
+    }
     e.target.classList.remove("updatedHint");
     preview();
   });
@@ -239,6 +355,7 @@ export function fitter(goLean) {
       values.reserve >= (values.kind === "gpu" ? values.vram : values.ram)
     ) {
       results.hidden = true;
+      $("confirm").disabled = true;
       $("liveState").textContent = invalid
         ? "Enter a valid " +
           $(invalid).closest("label").firstChild.textContent.trim() +
@@ -255,7 +372,8 @@ export function fitter(goLean) {
   form.onsubmit = async (e) => {
     e.preventDefault();
     if (!preview()) return;
-    saved = { ...hw };
+    auto.hidden = true;
+    saved = { ...hw, profileVersion: 2 };
     dirty = false;
     baseline = {
       ...baseline,
@@ -269,11 +387,14 @@ export function fitter(goLean) {
     ++scanId;
     ++cycle;
     hw = saved = null;
+    pickedChip = "";
+    $("appleChoice").hidden = true;
     baseline = {};
     latest = {};
     dirty = false;
     started = false;
     form.reset();
+    auto.hidden = true;
     fill({ kind: "cpu", bw: 50, reserve: 4 });
     for (const k of Object.keys(labels)) $(k).classList.remove("updatedHint");
     for (const id of [
@@ -287,6 +408,7 @@ export function fitter(goLean) {
     ])
       $(id).replaceChildren();
     form.hidden = false;
+    $("appleChoice").hidden = true;
     results.hidden = true;
     $("detected").hidden = true;
     $("forgetMachine").textContent = "Machine forgotten";
@@ -546,10 +668,9 @@ export function fitter(goLean) {
       (hw.chip ||
         { cpu: "CPU", shared: "Unified GPU", gpu: "Discrete GPU" }[hw.kind]) +
       " · " +
-      hw.ram +
-      " GB RAM · " +
-      hw.cores +
-      " cores · " +
+      (hw.kind === "gpu" ? hw.vram + " GB VRAM · " :
+        (!auto.hidden ? "≈ " : "") + hw.ram + " GB RAM · ") +
+      (hw.cores ? hw.cores + " cores · " : "") +
       hw.bw +
       " GB/s · " +
       gb(rows[0].pool) +
@@ -624,10 +745,11 @@ export function fitter(goLean) {
       catalog = await loading;
       if (current !== cycle) return;
       $("fitStatus").textContent = "";
-      form.hidden = !draft;
+      form.hidden = !draft || !auto.hidden;
       $("editMachine").hidden = draft;
       notice();
       results.hidden = false;
+      chipOptions();
       render();
     } catch (e) {
       loading = null;
@@ -649,6 +771,13 @@ export function fitter(goLean) {
       if (machine) {
         hw = saved = machine;
         baseline = (await pref("fitHints")) || {};
+        if (/^(apple\s+)+apple$/i.test(machine.chip)) machine.chip = "Apple GPU";
+        if (/^(apple\s+)+apple$/i.test(baseline.chip)) baseline.chip = "Apple GPU";
+        const profile = profileFor(machine.chip);
+        if (profile && !machine.profileVersion && [50,100].includes(machine.bw)) {
+          Object.assign(machine, profile, {kind:"shared",profileVersion:2});
+          await pref("fitMachine", machine);
+        }
         inspect();
         await show();
       } else inspect(true);

@@ -2,20 +2,28 @@
 <link rel=stylesheet href="web/style.css">
 <link rel="stylesheet" href="modules/fitcheck/style.css">
 <link rel=stylesheet href="modules/diffy/style.css">
-<header><strong><i>••</i> nibfolk</strong><span class=privacy>● &nbsp; Processed locally</span><button id=settings aria-label=Settings>⚙</button><button class=dark id=get>Get the extension ↗</button></header>
+<link rel=stylesheet href="modules/there/style.css">
+<header><strong><i>••</i> nibfolk</strong><span class=privacy>● &nbsp; Processed locally</span><button id=settings aria-label=Settings>⚙</button><button class=dark id=get>Chrome extension ↓</button></header>
 <main><h1>Little creatures. Useful jobs.</h1>
 <div id=cards></div>
 <section id=diffy hidden></section>
 <section id="fit" hidden>
 <div class="ftop"><div><h2>FITCHECK</h2><p>Which models fit your machine? · December 2026 catalog</p></div><button id="rescan">Scan again</button></div>
 <div id="detected" hidden role="status"><b>Browser hardware hints changed</b><p id="changeText"></p><small>Your confirmed settings are still active.</small> <button id="reviewChanges">Preview changes</button> <button id="keepMachine">Keep my settings</button></div>
-<form id="hardware">
-<div class="ftop"><b>1 &nbsp; Confirm your machine</b><select id="preset" aria-label="Hardware preset"><option value="">Manual settings</option><option value="m4">M4 Air · 16 GB</option><option value="cpu">CPU · 16 GB</option><option value="gpu">Discrete GPU · 12 GB</option></select></div>
+<div id="appleChoice" hidden><b>Which Apple chip?</b> <span>Your browser hid the model. Choose it once for a better speed estimate.</span>
+<div id="appleOptions"></div></div>
+<div id="autoFit" hidden>
+<div class="ftop"><b id="autoTitle" role="status">Checking your machine…</b><button id="manualFit">Edit details</button></div>
+<p id="autoDetails"></p>
+<div id="memoryQuick" hidden><b id="memoryQuestion"></b><div id="memorySizes"></div></div>
+</div>
+<form id="hardware" hidden>
+<div class="ftop"><b>1 &nbsp; Confirm your machine</b><select id="preset" aria-label="Hardware preset"><option value="">Manual settings</option><option value="m1pro">Apple M1 Pro</option><option value="m5">Apple M5</option><option value="m4">M4 Air · 16 GB</option><option value="cpu">CPU · 16 GB</option><option value="gpu">Discrete GPU · 12 GB</option></select></div>
 <p id="scanInfo" role="status"></p>
 <div class="fields">
 <label>Memory type<select id="kind"><option value="cpu">CPU only</option><option value="shared">Unified GPU</option><option value="gpu">Discrete GPU</option></select></label>
 <label>RAM · GB<input type="number" id="ram" min="1" max="4096" step="any" required></label>
-<label>Logical cores<input type="number" id="cores" min="1" max="4096" required></label>
+<label>Logical cores<input type="number" id="cores" min="1" max="4096" placeholder="Unknown"></label>
 <label>GPU / chip<input id="chip" maxlength="100" placeholder="Optional"></label>
 <label id="vfield" hidden>VRAM · GB<input type="number" id="vram" min="0.5" max="1024" step="any"></label>
 <label>Bandwidth · GB/s<input type="number" id="bw" min="1" max="50000" step="any" required></label>
@@ -46,12 +54,19 @@
 <div id=receipt role=status></div></article></div>
 <div class=bar><label style="font-size:13px"><input id=ops type=checkbox checked> Extra log masking</label><button id="checkDoc" hidden>Check model fit →</button><button id=restore>↶ Restore reply</button><button id=run class=dark>Protect text →</button></div>
 <div id=details></div></section>
-<section id=finder hidden><h2>What are you looking for?</h2><p id=hint>Try the sample tabs below. Searching your own browser requires the extension.</p><input id=query placeholder="Try “the Stripe docs”"><div id=results></div><button id=enable>Enable THERE!</button></section>
-<footer><button id=browserFinder hidden>THERE! · Browser search</button><a href=trust.html>Privacy</a> · <a href=https://github.com/shouvik12/stackstrip>StackStrip ↗</a> · <a href=https://github.com/shouvik12/leantext>leantext ↗</a><span>0.5.0 preview · Apache-2.0</span></footer>
+<section id=finder aria-label="THERE! tab finder" hidden></section>
+<footer><a href=trust.html>Privacy</a> · <a href=https://github.com/shouvik12/stackstrip>StackStrip ↗</a> · <a href=https://github.com/shouvik12/leantext>leantext ↗</a><span>0.6.0 preview · Apache-2.0</span></footer>
 </main>
 <dialog id=prefs><form method=dialog><button style="float:right">Close ×</button></form><h2>Settings</h2>
 <label><input type=checkbox id=night> Dark theme</label><p>Import .stackstrip.json rules</p><input type=file id=rules accept=.json><p id=info></p>
-<p>⌘ / Ctrl + Enter runs the selected tool.</p><p>THERE! uses Alt + Space. Change it at chrome://extensions/shortcuts.</p>
+<p>⌘ / Ctrl + Enter runs the selected tool.</p><p>The THERE! toolbar shortcut defaults to Alt + Shift + F (Option + Shift + F on Mac). Change it at chrome://extensions/shortcuts.</p>
 <button id="forgetMachine">Forget FITCHECK machine</button><button id=guard>Enable AI paste &amp; file review</button><button id=clear>Clear everything</button></dialog>
-<dialog id=install><form method=dialog><button>Close ×</button></form><h2>Install the preview</h2><p>In Chrome, visit chrome://extensions, enable Developer mode and choose Load unpacked. Select the extracted nibfolk folder.</p><p>Open nibfolk from the toolbar and enable AI review in Settings or select THERE! in the footer to grant finder access.</p></dialog>
-<script src=vendor/diffy/diff.min.js></script><script src=vendor/engine.js></script><script src=vendor/tesseract.min.js></script><script src=modules/there/match.js></script><script type=module src=web/app.js></script></html>
+<dialog id=install aria-labelledby="installTitle"><form method=dialog><button style="float:right">Close ×</button></form>
+<h2 id="installTitle">Chrome extension</h2>
+<p>The desktop Chrome extension adds THERE! tab search and optional AI paste review. The other four tools work on this website.</p>
+<p id="safariNote" hidden>Using Safari? You can download the ZIP here, then open Chrome to install it. This build does not run in Safari.</p>
+<button class="dark" id="downloadExt">Download extension ZIP</button>
+<p id="downloadStatus" role="status"></p>
+<ol><li>Unzip the download if needed.</li><li>Open <code>chrome://extensions</code> in Chrome and enable <b>Developer mode</b>.</li><li>Choose <b>Load unpacked</b> and select the folder containing <code>manifest.json</code>.</li><li>Click nibfolk in the toolbar and select <b>Enable tab search</b>. Choose <b>Open nibfolk</b> to use the other tools.</li></ol>
+<a href="https://github.com/shouvik12/nibfolk" target="_blank" rel="noopener noreferrer">View source on GitHub ↗</a></dialog>
+<script src=vendor/diffy/diff.min.js></script><script src=vendor/engine.js></script><script src=vendor/tesseract.min.js></script><script type=module src=web/app.js></script></html>

@@ -1,11 +1,45 @@
 {
- "name":"nibfolk","version":"0.5.0","manifest_version":3,
- "description":"Review AI pastes, clean documents and point to browser results locally.",
- "action":{"default_title":"Open nibfolk"},
- "background":{"service_worker":"extension/background.js","type":"module"},
- "permissions":["scripting"],
- "optional_permissions":["tabs","history","sessions"],
- "optional_host_permissions":["https://*/*","http://*/*"],
- "commands":{"there":{"suggested_key":{"default":"Alt+Space"},"description":"Summon THERE!"}},
- "content_security_policy":{"extension_pages":"script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' data: https: http:"}
+  "name": "nibfolk",
+  "version": "0.6.0",
+  "manifest_version": 3,
+  "incognito": "not_allowed",
+  "description": "Find and switch open tabs with THERE! Protect text, clean documents, pick local models and compare changes on your device.",
+  "action": {
+    "default_title": "THERE! · Find a tab or open nibfolk",
+    "default_popup": "extension/popup.html",
+    "default_icon": {
+      "16": "extension/icons/there-16.png",
+      "32": "extension/icons/there-32.png"
+    }
+  },
+  "background": {
+    "service_worker": "extension/background.js",
+    "type": "module"
+  },
+  "permissions": [
+    "scripting"
+  ],
+  "optional_permissions": [
+    "tabs"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "commands": {
+    "_execute_action": {
+      "suggested_key": {
+        "default": "Alt+Shift+F"
+      }
+    }
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' data: https: http:"
+  },
+  "icons": {
+    "16": "extension/icons/there-16.png",
+    "32": "extension/icons/there-32.png",
+    "48": "extension/icons/there-48.png",
+    "128": "extension/icons/there-128.png"
+  }
 }

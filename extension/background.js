@@ -1,54 +1,69 @@
 import {sites} from './sites.js'
-import '../modules/there/match.js'
-const url=chrome.runtime.getURL('index.html')
+import {describeTab} from '../modules/there/tabs.mjs'
+
+const url = chrome.runtime.getURL('index.html')
+const popup = chrome.runtime.getURL('extension/popup.html')
 let pending
-async function open(hash=''){
- const tab=(await chrome.tabs.query({url:url+'*'}))[0]
- if(!tab)return chrome.tabs.create({url:url+hash})
- await chrome.windows.update(tab.windowId,{focused:true})
- await chrome.tabs.update(tab.id,{active:true})
- if(pending){await chrome.tabs.sendMessage(tab.id,{op:'review',...pending}).catch(()=>chrome.runtime.sendMessage({op:'review',...pending}));pending=null}
- if(hash)await chrome.runtime.sendMessage({op:'showFinder'}).catch(()=>{})
+
+async function focus(tabId) {
+  // Keep both calls in the worker. Chrome may close a popup as soon as
+  // the active tab changes, even before its window is brought forward.
+  const tab = await chrome.tabs.update(tabId, {active:true})
+  const win = await chrome.windows.get(tab.windowId)
+  if (win.state === 'minimized') await chrome.windows.update(win.id, {state:'normal'})
+  await chrome.windows.update(win.id, {focused:true})
 }
-chrome.action.onClicked.addListener(()=>open())
-const allowed=()=>chrome.permissions.contains({permissions:['tabs','history','sessions'],origins:['https://*/*','http://*/*']})
-chrome.commands.onCommand.addListener(async(_,tab)=>{
- if(!await allowed()||!/^https?:/.test(tab?.url))return open('#there')
- await chrome.scripting.executeScript({target:{tabId:tab.id},files:['modules/there/match.js','modules/there/overlay.js']}).catch(()=>open('#there'))
+
+async function open() {
+  // Find our own workspace even if the user has declined tab search.
+  const contexts = await chrome.runtime.getContexts?.({contextTypes:['TAB']})
+  const id = contexts
+    ? contexts.find(c => c.documentUrl?.split('#')[0] === url)?.tabId
+    : (await chrome.tabs.query({url:url+'*'})).find(t => !t.incognito)?.id
+  if (!Number.isInteger(id) || id < 0) return chrome.tabs.create({url})
+  await focus(id)
+  if (pending) {
+    await chrome.runtime.sendMessage({op:'review', ...pending, target:id})
+    pending = null
+  }
+}
+
+async function switchTab(m, sender) {
+  if (!Number.isInteger(m.id) || m.id < 0 || !await chrome.permissions.contains({permissions:['tabs']}))
+    return {error:'access'}
+  try {
+    const tab = await chrome.tabs.get(m.id)
+    const row = describeTab(tab)
+    if (tab.incognito !== !!sender.tab?.incognito || row.host !== m.host || row.path !== m.path ||
+        (tab.url || '').startsWith(chrome.runtime.getURL(''))) return {error:'stale'}
+    await focus(tab.id)
+    return {ok:true}
+  } catch {
+    return {error:'stale'}
+  }
+}
+
+async function handle(m, s) {
+  const page = s.url?.split('#')[0]
+  const own = page === url
+  if (m.op === 'incoming' && s.url && sites.includes(new URL(s.url).origin+'/*')) {
+    pending = {text:m.text, blob:m.blob, name:m.name}
+    await open()
+    return true
+  }
+  if (s.id !== chrome.runtime.id || (!own && page !== popup)) return
+  if (m.op === 'switchTab') return switchTab(m,s)
+  if (m.op === 'workspace') { await open(); return true }
+  if (!own) return
+  if (m.op === 'ready') { const p = pending; pending = null; return p }
+  if (m.op === 'guard') {
+    if (!(await chrome.scripting.getRegisteredContentScripts({ids:['protect']})).length)
+      await chrome.scripting.registerContentScripts([{id:'protect',matches:sites,js:['extension/guard.js'],runAt:'document_start'}])
+    return true
+  }
+  if (m.op === 'off') { pending = null; await chrome.scripting.unregisterContentScripts(); return true }
+}
+chrome.runtime.onMessage.addListener((m,s,reply) => {
+  handle(m,s).then(reply, () => reply(null))
+  return true
 })
-async function handle(m,s){
- const own=s.url?.startsWith(url)
- if(m.op==='incoming'&&sites.includes(new URL(s.url).origin+'/*')){
- pending={text:m.text,blob:m.blob,name:m.name}
- await open();return true
- }
- if(own&&m.op==='ready'){const p=pending;pending=null;return p}
- if(own&&m.op==='guard'){
- if(!(await chrome.scripting.getRegisteredContentScripts({ids:['protect']})).length)
- await chrome.scripting.registerContentScripts([{id:'protect',matches:sites,js:['extension/guard.js'],runAt:'document_start'}])
- return true
- }
- if(own&&m.op==='off'){pending=null;await chrome.scripting.unregisterContentScripts();return true}
- if(!await allowed())return []
- if(m.op==='find'&&m.q){
- const [tabs,hist,closed]=await Promise.all([chrome.tabs.query({}),chrome.history.search({text:'',startTime:0,maxResults:400}),chrome.sessions.getRecentlyClosed()])
- const rows=[]
- function add(t,extra){if(t&&/^https?:/.test(t.url))rows.push({title:(t.title||'')+' · '+t.url,url:t.url,...extra})}
- tabs.forEach(t=>add(t,{id:t.id,win:t.windowId}));closed.forEach(x=>add(x.tab,{session:x.tab?.sessionId}));hist.forEach(t=>add(t,{}))
- return rankFolk(m.q,rows.filter((x,i)=>rows.findIndex(y=>y.url===x.url)===i))
- }
- if(m.op==='go'){
- const x=m.x
- if(x.id){
- await chrome.windows.update(x.win,{focused:true});await chrome.tabs.update(x.id,{active:true})
- await chrome.scripting.executeScript({target:{tabId:x.id},func:()=>{
- const el=document.createElement('aside');el.textContent='☝ THERE!  '+document.title.slice(0,60)
- el.style.cssText='position:fixed;top:10px;left:20px;z-index:2147483647;background:#e1d5ff;color:#221b33;padding:14px;border:2px solid;border-radius:16px;font:bold 17px sans-serif'
- document.documentElement.append(el);setTimeout(()=>el.remove(),2600)
- }})
- }else if(x.session)await chrome.sessions.restore(x.session)
- else if(/^https?:/.test(x.url))await chrome.tabs.create({url:x.url})
- return true
- }
-}
-chrome.runtime.onMessage.addListener((m,s,reply)=>{handle(m,s).then(reply,()=>reply(null));return true})
