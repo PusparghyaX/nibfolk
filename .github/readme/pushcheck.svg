@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 136 128" width="136" height="128" role="img" aria-label="PUSHCHECK, a blue creature holding a checklist">
+<style>
+.bob{animation:bob 3s ease-in-out infinite;animation-delay:-2.4s}
+.eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-3.6s}
+@keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-4px)}}
+@keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
+@media (prefers-reduced-motion:reduce){.bob,.eyes{animation:none}}
+</style>
+<rect x="2" y="2" width="132" height="124" rx="28" fill="#fbf3dc" stroke="#72b8ef" stroke-width="3"/>
+<g transform="translate(8 10)"><g class="bob"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#72b8ef" d="M18 84Q10 61 24 39Q33 22 52 23L60 10L68 23Q91 24 100 44Q110 68 97 86Q86 99 58 97Q27 99 18 84Z"/><path fill="#fff" d="M30 64h59v34H30Z"/><path d="M41 74h26m-26 10h18m18-10 5 5 10-13"/><path fill="#ffd251" d="M19 53 7 61l12 8Z"/><path d="M51 55q7 6 14 0"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g>
+</svg>
