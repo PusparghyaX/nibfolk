@@ -13,7 +13,3 @@ with sync_playwright() as s:
  fc.value.set_files('sample.stackstrip.json')
  p.wait_for_timeout(200);print('file',p.evaluate('window.last'))
  assert 'AcmeBilling' in p.evaluate('window.last.text')
- p.add_script_tag(path='modules/there/match.js');p.add_script_tag(path='modules/there/overlay.js')
- p.keyboard.type('the cancel button');p.wait_for_timeout(200);p.keyboard.press('Enter');p.wait_for_timeout(100)
- print('scroll',p.evaluate('scrollY'))
- assert p.evaluate('scrollY')>0

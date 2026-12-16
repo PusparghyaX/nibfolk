@@ -1,15 +1,14 @@
 {
   "name": "nibfolk",
-  "version": "0.6.0",
+  "version": "0.7.1",
   "manifest_version": 3,
   "incognito": "not_allowed",
-  "description": "Find and switch open tabs with THERE! Protect text, clean documents, pick local models and compare changes on your device.",
+  "description": "Five local developer utilities: protect text, clean documents, fit local models, compare changes and check repositories.",
   "action": {
-    "default_title": "THERE! · Find a tab or open nibfolk",
-    "default_popup": "extension/popup.html",
+    "default_title": "Open nibfolk",
     "default_icon": {
-      "16": "extension/icons/there-16.png",
-      "32": "extension/icons/there-32.png"
+      "16": "extension/icons/nibfolk-16.png",
+      "32": "extension/icons/nibfolk-32.png"
     }
   },
   "background": {
@@ -19,27 +18,17 @@
   "permissions": [
     "scripting"
   ],
-  "optional_permissions": [
-    "tabs"
-  ],
   "optional_host_permissions": [
     "https://*/*",
     "http://*/*"
   ],
-  "commands": {
-    "_execute_action": {
-      "suggested_key": {
-        "default": "Alt+Shift+F"
-      }
-    }
-  },
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' data: https: http:"
   },
   "icons": {
-    "16": "extension/icons/there-16.png",
-    "32": "extension/icons/there-32.png",
-    "48": "extension/icons/there-48.png",
-    "128": "extension/icons/there-128.png"
+    "16": "extension/icons/nibfolk-16.png",
+    "32": "extension/icons/nibfolk-32.png",
+    "48": "extension/icons/nibfolk-48.png",
+    "128": "extension/icons/nibfolk-128.png"
   }
 }

@@ -1,0 +1,10 @@
+2026-01-01 00:00:20.609 ERROR [http-nio-80-exec-1] S3Servlet s3Failure tag=GET from=10.11.12.13 user=12345678-aaaa-4bbb-8ccc-123456789012 uri=/indices/DemoIndexABC1234567_XYZ/0/index-DemoObjectABC123456XYZ resource=acme-elk-monitoring-v9-c1/indices/DemoIndexABC1234567_XYZ/0/index-DemoObjectABC123456XYZ
+java.io.IOException: com.acme.streamer.exception.DataStreamerException: GCM full-drain failed — ciphertext may be truncated or auth tag corrupted (BC-FIPS 2.1.2 AEADBadTagException)
+        at .TRACE SUPPRESSED! Log suppressed 2 times. TRACE ID 0000000000002532(Unknown Source)
+Caused by: com.acme.streamer.exception.DataStreamerException: GCM full-drain failed — ciphertext may be truncated or auth tag corrupted (BC-FIPS 2.1.2 AEADBadTagException)
+        at .TRACE SUPPRESSED! Log suppressed 2 times. TRACE ID 0000000000002532(Unknown Source)
+Caused by: org.bouncycastle.crypto.InvalidCipherTextException: Error finalising cipher
+Caused by: javax.crypto.AEADBadTagException: Error finalising cipher data: mac check in GCM failed
+        at TRACE ID 000000000000254a com.acme.client.Response.readContent(Response.java:123)
+        at org.apache.catalina.core.ApplicationFilterChain.doFilter(ApplicationFilterChain.java:130)
+2026-01-01 00:00:21.804 ERROR [http-nio-80-exec-15] S3Servlet s3Failure tag=GET from=10.11.12.13 user=12345678-aaaa-4bbb-8ccc-123456789012 uri=/indices/DemoIndexDEF1234567_XYZ/1/index-DemoObjectDEF123456XYZ resource=acme-elk-monitoring-v9-c1/indices/DemoIndexDEF1234567_XYZ/1/index-DemoObjectDEF123456XYZ

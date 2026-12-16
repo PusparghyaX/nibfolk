@@ -1,16 +1,58 @@
-# nibfolk · 0.6.0 developer preview
+# nibfolk · 0.7.1 developer preview
 
-## Try THERE! in desktop Chrome
+[nibfolk website](https://shouvik12.github.io/nibfolk/) · Free, local-first developer utilities
 
-1. Extract the whole ZIP to a folder you can keep. Open `chrome://extensions`, enable Developer mode, choose **Load unpacked** and select the folder containing `manifest.json`. A server is unnecessary for the extension. Check that nibfolk shows **0.6.0**. If you also have an older copy installed, disable that copy during the test.
-2. Pin nibfolk and click its purple icon. Choose **Enable tab search** and approve the optional Chrome tabs permission. If the popup closes during consent, click the icon again. **Open nibfolk** takes you to the complete workspace and works even if you decline tab access.
-3. Open a few tabs, including two copies of one page in different Chrome windows. Use **Option + Shift + F** on Mac or **Alt + Shift + F** on Windows and Linux. If the shortcut is unassigned, use the toolbar or set it at `chrome://extensions/shortcuts`.
-4. Search by title, hostname or URL path. Use ↑ and ↓ to select, then Enter to switch, or click a row. Escape closes the popup. The workspace also has a THERE! card. Filter by window, audio or pinned tabs. Empty search shows open tabs ordered by recent use where available.
-5. To test revocation, select **Turn off**. Confirm the search disappears and the other four tools still open.
+All five utilities — StripSafe, leantext, FITCHECK, DIFFY and PUSHCHECK — work directly on the website. The optional Chrome extension adds AI paste and file review and URL fetching.
 
-Window numbers are temporary labels within a search. Tab positions are one-based Chrome positions. Matching uses text, spelling tolerance and simple abbreviations. A result always points to an existing tab ID. Duplicate URLs stay separate. A closed or moved tab is checked again before switching. Search ignores closed tabs, browser history, Incognito, nibfolk’s own extension pages and windows other than normal browser windows.
+## Install the Chrome extension
 
-Tabs permission is separate from site access. Chrome may describe this permission as access to browsing history. THERE! never calls the history or sessions APIs. No remote favicon requests, page scraping or indexing are required to switch tabs. Tab titles and paths may contain sensitive information. The search list lives in memory while the finder is visible. See `trust.html`.
+This is a developer preview and is not yet published on the Chrome Web Store. Installation is manual. No Python server, Node.js, account or API key is needed for the extension.
+
+### 1. Download and extract
+
+1. Open the [nibfolk website](https://shouvik12.github.io/nibfolk/).
+2. Click **Chrome extension** at the top of the page, then **Download extension ZIP**.
+3. Save `nibfolk-chrome-0.7.1.zip` in Downloads.
+4. Extract the ZIP into a dedicated folder named `nibfolk-chrome-0.7.1`. The archive contains files at its root, so do not extract directly into Downloads.
+
+**macOS (Terminal)**
+
+```bash
+cd ~/Downloads
+mkdir -p nibfolk-chrome-0.7.1
+unzip nibfolk-chrome-0.7.1.zip -d nibfolk-chrome-0.7.1
+```
+
+If Finder already extracted the archive into its own folder, use that folder.
+
+**Windows:** Right-click the ZIP, choose **Extract All**, and choose a dedicated folder.
+
+**Linux:** Use your archive manager to extract into a dedicated folder, or use `unzip -d` as above.
+
+### 2. Load into Chrome
+
+1. Open desktop Chrome and enter `chrome://extensions` in the address bar.
+2. Turn on **Developer mode** in the top-right corner.
+3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`.
+4. Confirm that nibfolk version **0.7.1** appears and is enabled. If you have an older unpacked version installed, disable it during testing.
+5. Click the Extensions (puzzle-piece) icon in the toolbar and pin nibfolk.
+
+Keep the extracted folder in place while the extension is installed. This build is for desktop Chrome. Safari can use the website but cannot install this extension.
+
+### 3. Open nibfolk and enable optional review
+
+1. Click nibfolk's toolbar icon to open the full workspace.
+2. To review pastes and supported attachments on the supported AI sites, open Settings (or Permissions), click **Enable AI paste & file review** and approve the site permission.
+3. Reload the target AI chat tabs. Review the intercepted content in nibfolk, then copy the protected result.
+
+All five tools work without granting site permissions. No permission to read other tabs is requested.
+
+### 4. Troubleshooting and updates
+
+- If Chrome says the manifest is missing, select the extracted folder containing `manifest.json`.
+- For updates, extract the new ZIP into its own folder, disable the older unpacked extension and load the new folder. Developer previews do not update automatically.
+- To disable review and remove site grants, use **Clear everything** in nibfolk Settings (this also clears settings), or remove permissions in Chrome and reload affected tabs.
+- To uninstall, choose **Remove** at `chrome://extensions`.
 
 ## Run the website
 
@@ -20,28 +62,39 @@ Extract the whole folder. On macOS, run `python3 start.py` from this folder or `
 - Try sample under StripSafe. Inspect the result. Click an alias to keep that item visible. Paste the reply into Input and press Restore reply in the same window. Secrets stay redacted. Import sample.stackstrip.json in Settings to test team terms.
 - Select leantext and Try sample. For a PDF or image, choose Compress & Protect, open a file and press the action button. The first visit caches about 24 MiB, including OCR. Wait for the service worker to finish installing before going offline. Python starts on demand. Token estimates compare HTML or extracted text with cleaned text, before masking. PDF bytes and image token charges are excluded.
 - FITCHECK estimates local model memory and speed. Check model fit connects a leantext result to FITCHECK. Review output before sharing. Some bare private domains can escape masking, and the extension’s one-paste override permits any clipboard content.
+- Open PUSHCHECK and choose a repository folder. Try sample demonstrates a secret, an unignored `.env`, merge markers, a focused test, debug output and machine-specific configuration. Findings include a severity, file, line where available and a suggested fix. Copy or save the Markdown report when needed.
 
 ## Experimental Chrome MV3 extension
-Load this same folder (containing manifest.json) via chrome://extensions → Developer mode → Load unpacked. Choose Open nibfolk in the toolbar popup. Enable AI review in Settings and reload the target chat. Test with fictional data only. Supported origins are listed in extension/sites.js. A review opens in a full tab. Return to the chat, click Allow next paste once, then paste the reviewed text within 30 seconds. This bypass allows any one paste. It does not check clipboard contents. No automatic upload or send. Reload existing chat tabs after permission changes.
+Follow the [installation steps above](#install-the-chrome-extension). Click the nibfolk toolbar icon to open the workspace. Enable AI review in Settings and reload the target chat. Test with fictional data only. Supported origins are listed in extension/sites.js. A review opens in a full tab. Return to the chat, click Allow next paste once, then paste the reviewed text within 30 seconds. This bypass allows any one paste. It does not check clipboard contents. No automatic upload or send. Reload existing chat tabs after permission changes.
 
-The toolbar also offers **Find on this page** on a regular HTTP or HTTPS page after enabling tab search. This optional action requests access to that site separately. It searches up to 5,000 visible DOM candidates. For YouTube, open the transcript first. Segment navigation depends on YouTube’s markup. Chrome UI, restricted pages, iframes and closed shadow roots are outside the page search scope. URL mode in leantext fetches HTML with explicit permission, without credentials or redirects.
+URL mode in leantext fetches HTML with explicit permission, without credentials or redirects.
 
 ## Scope and tests
-Playground tested in Chromium with HTML, text and scanned PDFs, PNG, offline reload, masking and restore. Run node tests/engines.cjs for smoke tests. For the local DOM fixture install Python Playwright and its Chromium build and run python3 tests/browser.py here. That fixture mocks extension messaging. Native Chrome installation, host-specific interception, YouTube and system shortcuts still need a desktop check. Use a test profile. Interception cannot guarantee protection, particularly with custom upload handlers. Review output manually. One job at a time. English OCR, no Office, semantic model, regional packs, automatic transcript retrieval or side panel in this preview. No store publication.
+Playground tested in Chromium with HTML, text and scanned PDFs, PNG, offline reload, masking and restore. Run node tests/engines.cjs for smoke tests. For the local DOM fixture install Python Playwright and its Chromium build and run python3 tests/browser.py here. That fixture mocks extension messaging. Native Chrome installation and host-specific interception still need a desktop check. Use a test profile. Interception cannot guarantee protection, particularly with custom upload handlers. Review output manually. One job at a time. English OCR, no Office, semantic model, regional packs, automatic transcript retrieval or side panel in this preview. No store publication.
 
-### THERE! tests
+### Extension tests
 
-Run commands from the project root. For browser tests use Python Playwright with full Chromium. `CHROMIUM` can point to a custom executable.
-
-- `node tests/there.mjs` checks permission boundaries, ranking, duplicate addresses, stale tabs, activation, moved tabs and minimized windows using a Chrome API adapter.
-- `python3 tests/there-browser.py` runs the popup UI and worker logic against 25 local Chromium pages. It verifies real page focus using a test adapter for tabs, window groups, permission changes and events.
-- `python3 tests/there-native.py` is an optional headed smoke test. Use a machine that allows unpacked extensions. It launches a temporary Chromium profile and waits for you to approve tab access. It checks the unmodified extension’s full-page finder, native cross-window switching and tab count. The toolbar shortcut still needs a manual check.
+Run `node tests/extension.mjs` for the toolbar launch and review-message worker checks. The worker tests use a local Chrome API adapter. Run `python3 tests/browser.py` with Playwright and Chromium for a local paste/file interception fixture. `CHROMIUM` can point to a custom executable.
 
 ## Source and dependencies
 Apache-2.0 for nibfolk. Upstream repositories unchanged.
 - https://github.com/shouvik12/stackstrip at 2553a7f5e0876306225c908fb19e8b10adf09ba9. vendor/engine.js is src/engine.js v0.5.5 verbatim.
 - https://github.com/shouvik12/leantext at 06dbcaf2d3865d35018158bf7bc1a9b166bb2e20. vendor/packages.zip contains the unmodified leantext 0.2.0 package plus unpacked pure Python wheels. Inspect with unzip. The browser adapter uses extractor helpers and checks directly. A no-result trafilatura adapter selects upstream markdownify fallback. Desktop router, native OCR, CLI and subprocess paths are skipped.
 - Pyodide 0.29.3 (MPL-2.0, https://github.com/pyodide/pyodide/tree/0.29.3), Python stdlib and locked lxml / Pillow wheels. PDF.js 4.10.38, Tesseract.js 6 and English best-int data. See notices, wheel metadata and vendor/pyodide-lock.json for upstream licensing and versions.
+
+## PUSHCHECK · v0.7.0
+
+PUSHCHECK is a browser-only repository folder scan. It checks visible source files and `.gitignore` patterns for recognized secrets, unignored environment files, merge markers, focused or skipped tests, debugger statements, noisy debug output, internal addresses, machine-specific paths, generated folders, temporary files, local data, oversized files and missing repository basics. Secret recognition reuses the unchanged StackStrip v0.5.5 engine. Selected file contents stay in memory and are not stored or uploaded by nibfolk.
+
+The scan is intentionally conservative. A browser folder selection does not reliably expose Git's index, so the website cannot prove whether a file is tracked or staged. It does not run builds, tests or hooks, inspect executable bits, or replace a secret scanner in CI. Dismiss affects only the current result.
+
+For an exact tracked/untracked scan, run the optional zero-dependency CLI from the extracted nibfolk folder:
+
+```bash
+node pushcheck.mjs /path/to/repository
+```
+
+The CLI asks Git for tracked files plus untracked, non-ignored files, runs the same local checks, includes `git diff --check`, prints a Markdown report and exits with status 2 when blockers remain. It never modifies the target repository. Run `node tests/pushcheck.mjs` and `node tests/pushcheck-cli.mjs` for the regression suites. The website UI test is `python3 tests/pushcheck-browser.py` with Playwright and Chromium available.
 
 ## FITCHECK
 
@@ -72,6 +125,12 @@ For the browser regression test run python3 tests/fit-live.py from the extracted
 ### StripSafe log handling in 0.4.2
 
 Extra log masking is enabled by default in nibfolk. Switch it off before running to use the original StackStrip masking alone. The unchanged engine runs first. A separate in-memory pass masks recognized shell/log filenames, keyed directories and database names, signed IDs in labelled lists, and hexadecimal range labels. Aliases retain extensions and repeated values. Generic counters, PIDs and timing details remain visible. Review output before sharing, especially for custom log formats. No recognized matches does not mean the input is safe. Run node tests/operational.mjs to check the wrapper with a fictional fixture.
+
+### StripSafe storage and trace masking · 0.6.1
+
+The original StackStrip v0.5.5 engine remains byte-for-byte unchanged. With **Extra log masking** enabled (the default), nibfolk also hides recognized S3 bucket names and object paths, Elasticsearch snapshot index identifiers, and labelled trace, span, correlation, transaction and request IDs. Aliases are reversible within the same open workspace, consistent across repeated values and preserve the snapshot shard number, file type prefix, common file extensions and path separators. Standard Java/Bouncy Castle crypto exceptions (including the bare `AEADBadTagException`) stay visible while private exceptions are masked. Explicit team rules can still override the public-exception allowance.
+
+Try the fictional log in `tests/fixtures/storage.log` (paste it or open the file). Run `node tests/storage.mjs` for the regression checks and `python3 tests/storage-browser.py` for the browser UI test. These are contextual rules, not arbitrary S3/URL parsing or a guarantee of complete anonymization. Inspect the result before sharing; secrets found by the original engine are never restored. Disable the extra-masking checkbox to use the upstream masking behavior alone.
 
 ## DIFFY · v0.5.0
 

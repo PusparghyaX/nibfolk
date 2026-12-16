@@ -1,26 +1,26 @@
-import {finder} from '../modules/there/ui.js'
 import {diffy} from '../modules/diffy/ui.js'
 import {fitter} from '../modules/fitcheck/ui.js'
+import {pushcheck} from '../modules/pushcheck/ui.js'
 import {draw} from '../core/folk.js'
 import {pref} from '../core/storage.js'
 import {clean} from '../modules/leantext/index.js'
 import {protect,restore} from '../modules/stripsafe/index.js'
 const $=id=>document.getElementById(id),ext=location.protocol==='chrome-extension:',src=$('src'),out=$('out'),status=$('receipt')
 let mode=0,file,rules=await pref('rules')||{},keep=[],raw='',stats='',busy=false
-const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['THERE!',ext?'Find open tabs':'Find tabs in Chrome']]
+const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push']]
 $('cards').innerHTML=tools.map(([name,job],i)=>'<button>'+draw(i)+'<span><b>'+name+'</b>'+job+'</span></button>').join('')
-const tabFinder=finder($('finder'),{install:()=>$('install').showModal()})
-const cardModes=[0,1,3,5,4]
+const repoCheck=pushcheck($('pushcheck'))
+const cardModes=[0,1,3,5,6]
 const fit=fitter(()=>select(1))
 diffy(s=>protect(s,rules,[],$('ops').checked).text,()=>src.value)
 $('checkDoc').onclick=()=>select(3)
 function reset(){ $('checkDoc').hidden=true;out.value='';status.textContent='';$('details').replaceChildren();keep=[];stats=''}
 function select(i){
  if(busy)return
- $('diffy').hidden=i!==5;$('fit').hidden=i!==3;$('desk').hidden=i>=3;$('finder').hidden=i!==4
+ $('diffy').hidden=i!==5;$('fit').hidden=i!==3;$('desk').hidden=i>=3;$('pushcheck').hidden=i!==6
  Array.from($('cards').children).forEach((b,j)=>b.classList.toggle('on',cardModes[j]===i||(i===2&&j<2)))
- if(i===4){tabFinder.open();return}
- tabFinder.close()
+ if(i===6){repoCheck.open();return}
+ repoCheck.close()
  if(i===5)return; if(i===3){fit.open();return}
  mode=i;$('ops').parentElement.hidden=i===1;reset()
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))
@@ -52,7 +52,7 @@ $('ops').onchange=()=>{if(!busy)reset()}
 function mask(){
  let {text,report:r}=protect(raw,rules,keep,$("ops").checked)
  out.value=text
- status.textContent=stats+(r.state==='unchanged'?'Nothing masked · Review before sharing':(r.kinds.includes('log')?'Log · ':'')+[r.secrets+' secret'+(r.secrets===1?'':'s'),...Object.entries(r.replacements.reduce((a,x)=>{a[x.kind]=(a[x.kind]||0)+x.count;return a},{})).map(([k,n])=>n+' '+(k==='record'?'record ID'+(n===1?'':'s'):k==='directory'&&n!==1?'directories':k+(n===1?'':'s')))].join(' · ')+' · Review before sharing')
+ status.textContent=stats+(r.state==='unchanged'?'Nothing masked · Review before sharing':(r.kinds.includes('log')?'Log · ':'')+[r.secrets+' secret'+(r.secrets===1?'':'s'),...Object.entries(r.replacements.reduce((a,x)=>{a[x.kind]=(a[x.kind]||0)+x.count;return a},{})).map(([k,n])=>n+' '+(['record','trace','index'].includes(k)?k+' ID'+(n===1?'':'s'):k==='object'?'object key'+(n===1?'':'s'):k==='bucket'?'storage bucket'+(n===1?'':'s'):k==='directory'&&n!==1?'directories':k+(n===1?'':'s')))].join(' · ')+' · Review before sharing')
  $('details').replaceChildren()
  for(const x of r.replacements){
  const b=document.createElement('button')
@@ -102,7 +102,7 @@ $('rules').onchange=async e=>{try{
 }catch{$('info').textContent='Invalid file. Use arrays of strings.'}}
 $('settings').onclick=()=>$('prefs').showModal()
 $('get').onclick=()=>ext?$('prefs').showModal():$('install').showModal()
-$('clear').onclick=async()=>{await pref();if(ext){await chrome.runtime.sendMessage({op:'off'});await chrome.permissions.remove(await chrome.permissions.getAll().then(x=>({origins:x.origins,permissions:x.permissions.filter(k=>k==='tabs')})))}else{for(const k of await caches.keys())if(k.startsWith('nibfolk-')&&k.endsWith(new URL('.',location.href).pathname))await caches.delete(k);await (await navigator.serviceWorker.getRegistration())?.unregister()}location.reload()}
+$('clear').onclick=async()=>{await pref();if(ext){await chrome.runtime.sendMessage({op:'off'});const {origins=[]}=await chrome.permissions.getAll();if(origins.length)await chrome.permissions.remove({origins})}else{for(const k of await caches.keys())if(k.startsWith('nibfolk-')&&k.endsWith(new URL('.',location.href).pathname))await caches.delete(k);await (await navigator.serviceWorker.getRegistration())?.unregister()}location.reload()}
 $('guard').hidden=!ext
 if(ext){
  $('get').textContent='Permissions'
@@ -111,7 +111,6 @@ if(ext){
  const ownTab=await chrome.tabs.getCurrent()
  function incoming(m){if(busy)return;select(0);if(m.blob){fetch(m.blob).then(r=>r.blob()).then(b=>attach(new File([b],m.name,{type:b.type}))).then(execute)}else{src.value=m.text;src.oninput();execute()}}
  chrome.runtime.onMessage.addListener(m=>{if(m.op==='review'&&ownTab?.id===m.target)incoming(m)})
- if(location.hash==='#there')select(4)
  const item=await chrome.runtime.sendMessage({op:'ready'})
  if(item)incoming(item)
 }else if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js')
@@ -140,7 +139,7 @@ $('downloadExt').onclick=async()=>{
   const zip=zipSync(files,{level:0})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
-  a.download='nibfolk-chrome-0.6.0.zip'
+  a.download='nibfolk-chrome-0.7.1.zip'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   note.textContent='ZIP ready. Check Downloads, then follow the steps below.'
