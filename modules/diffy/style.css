@@ -25,6 +25,7 @@
 #dRows .dPair:not(.same)>div:not(:empty):last-child{background:#58c99224;border-left:3px solid #2fad83}
 #dRows .same{opacity:.72}
 #dRows .dMeta{padding:7px 10px;background:#eeae311f;font:bold 13px Arial}
+#dRows .dSkip{opacity:.58}
 #dRows mark{background:#ffdf7d;color:#241e14;border-radius:3px}
 #diffy .dFile{display:block;height:140px;border:1px dashed var(--line);margin-top:15px;text-align:center;padding:12px}
 #diffy .dFile canvas{height:100%;object-fit:contain}

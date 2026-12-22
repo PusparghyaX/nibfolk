@@ -19,10 +19,27 @@ function fields(text,type){
  docs.forEach((v,i)=>walk(v,docs.length>1?'document['+i+']':'',0))
  return data
 }
+const time=/^\s*\[?(?:\d{4}-\d\d-\d\d[T ])?\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?\]?\s*/
+const label=/\b(pid|request[_-]?id|req[_-]?id)(["']?\s*[:=]\s*["']?)[\w.-]+/gi
+const uuid=/\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/gi
 function key(s){
- return s.replace(/^\s*\[?(?:\d{4}-\d\d-\d\d[T ])?\d\d:\d\d:\d\d(?:[.,]\d+)?(?:Z|[+-]\d\d:?\d\d)?\]?\s*/,'')
- .replace(/\b(pid|request[_-]?id|req[_-]?id)(["']?\s*[:=]\s*["']?)[\w.-]+/gi,'$1$2#')
- .replace(/\b[0-9a-f]{8}-(?:[0-9a-f]{4}-){3}[0-9a-f]{12}\b/gi,'<uuid>')
+ return s.replace(time,'').replace(label,'$1$2#').replace(uuid,'<uuid>')
+}
+// The same parts, kept for display: the text with a stand-in for each one, and what each stood for.
+export const STAND='\uE000'
+export function quiet(raw){
+ const spots=[]
+ const lead=raw.match(time)?.[0].trimEnd()
+ if(lead)spots.push([0,lead.length])
+ for(const m of raw.matchAll(label))spots.push([m.index+m[1].length+m[2].length,m.index+m[0].length])
+ for(const m of raw.matchAll(uuid))spots.push([m.index,m.index+m[0].length])
+ let text='',at=0
+ const ignored=[]
+ for(const [from,to] of spots.sort((a,b)=>a[0]-b[0])){
+  if(from<at)continue
+  text+=raw.slice(at,from)+STAND;ignored.push(raw.slice(from,to));at=to
+ }
+ return {text:text+raw.slice(at),ignored}
 }
 function lines(s,logs,ignore){
  const items=[]

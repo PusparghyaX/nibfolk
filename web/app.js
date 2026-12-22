@@ -9,7 +9,7 @@ import {protect,restore} from '../modules/stripsafe/index.js'
 import {htmlSample,textSample} from '../modules/stripsafe/sample.js'
 const $=id=>document.getElementById(id),ext=location.protocol==='chrome-extension:',src=$('src'),out=$('out'),status=$('receipt')
 let mode=0,file,rules=await pref('rules')||{},keep=[],raw='',stats='',busy=false
-const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push'],['SIFTLING','Tidy up lists']]
+const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push'],['SIFTLING','Add search to lists']]
 $('cards').innerHTML=tools.map(([name,job],i)=>'<button>'+draw(i)+'<span><b>'+name+'</b>'+job+'</span></button>').join('')
 const repoCheck=pushcheck($('pushcheck'))
 const sifter=siftling($('siftling'))
@@ -143,7 +143,7 @@ $('downloadExt').onclick=async()=>{
   const zip=zipSync(files,{level:0})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
-  a.download='nibfolk-chrome-0.9.0.zip'
+  a.download='nibfolk-chrome-0.9.1.zip'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   note.textContent='ZIP ready. Check Downloads, then follow the steps below.'

@@ -12,6 +12,8 @@ with sync_playwright() as s:
  p.goto('http://127.0.0.1:8198/');click=p.click
  click('#cards button:nth-child(3)');p.wait_for_selector('.runner');click('#manualFit');p.select_option('#preset','m4')
  click('#confirm');p.wait_for_selector('#editMachine');print(p.inner_text('#summary'))
+ p.wait_for_timeout(1300);width="()=>document.querySelector('#runners i').getBoundingClientRect().width";full=p.evaluate(width)
+ click('#race');start=p.evaluate(width);p.wait_for_timeout(1300);assert start<full*.6 and abs(p.evaluate(width)-full)<1,('Replay race',start,full)
  click('#editMachine');p.fill('#ram','8');p.wait_for_timeout(100);print(p.inner_text('#summary'),p.inner_text('#liveState'),p.input_value('#ram'),p.is_visible('#hardware'));assert '8 GB RAM' in p.inner_text('#summary')
  assert 'Won’t fit' in p.locator('.runner').nth(1).inner_text()
  p.fill('#bw','55');assert '55 GB/s' in p.inner_text('#summary')

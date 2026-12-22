@@ -454,11 +454,11 @@ export function fitter(goLean) {
       };
     }
   $("race").onclick = () => {
-    for (const bar of $("runners").querySelectorAll("i"))
-      for (const a of bar.getAnimations()) {
-        a.cancel();
-        a.play();
-      }
+    // A finished animation is no longer listed on the element, so take it off and put it back.
+    const bars = [...$("runners").querySelectorAll("i")];
+    for (const bar of bars) bar.style.animation = "none";
+    void $("runners").offsetWidth;
+    for (const bar of bars) bar.style.animation = "";
   };
   function badge(parent, m) {
     if (m.nonCommercial) add(parent, "span", "Non-commercial", "licWarn");

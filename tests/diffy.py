@@ -27,6 +27,11 @@ with sync_playwright() as s:
    for i in range(2):p.set_input_files('#dFile'+str(i),file)
    p.wait_for_timeout(150);p.click('#dRun');assert '0 pixels changed · 0.00%' in p.inner_text('#dSummary')
  assert '2×' in p.inner_text('#dRows')
+ # What it ignores is dimmed, and only the real change is marked
+ marks=p.eval_on_selector_all('#dRows mark','a=>a.map(x=>x.textContent.trim()).filter(Boolean)');dim=p.eval_on_selector_all('#dRows .dSkip','a=>a.map(x=>x.textContent)')
+ assert '10:01:04' in dim and '11:32:03' in dim,dim
+ assert marks and not any(':' in m or m.isdigit() for m in marks) and '8700ms' in marks,marks
+ p.uncheck('#dIgnore');assert p.locator('#dRows .dSkip').count()==0 and p.locator('#dRows mark').count()>len(marks);p.check('#dIgnore')
  p.check('#dChanges');assert 'Database' not in p.inner_text('#dRows')
  p.click('#dSummary button')
  p.evaluate('scrollTo(0,0)');p.screenshot(full_page=True,path='/tmp/diffy.png')

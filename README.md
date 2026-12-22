@@ -13,7 +13,7 @@
   &nbsp;·&nbsp; <a href="https://shouvik12.github.io/nibfolk/trust.html">What stays on your device</a>
 </p>
 
-<p align="center"><sub>v0.9.0 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
+<p align="center"><sub>v0.9.1 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
 
 ---
 
@@ -30,7 +30,7 @@ It's 2 a.m. and production is on fire. You copy 300 lines of logs into an AI cha
 | <img src=".github/readme/fitcheck.svg" width="84" alt="FITCHECK, a yellow creature with ruler marks"> | **FITCHECK**<br><sub>the measurer</sub> | Fits local models | A yellow ruler with opinions. It sizes up your machine (RAM, GPU, memory bandwidth) and shows which of 34 local models fit and roughly how fast they'd run. It never downloads or runs a model; it hands you the Ollama, LM Studio or llama.cpp command instead. |
 | <img src=".github/readme/diffy.svg" width="84" alt="DIFFY, a teal spiky creature with a curly tail"> | **DIFFY**<br><sub>the comparer</sub> | Sees what changed | Lines up before and after: logs, JSON, YAML, Markdown, HTML, plain text, even screenshots pixel by pixel. **Mask both with StripSafe** first, and you can share the diff without sharing the secrets. |
 | <img src=".github/readme/pushcheck.svg" width="84" alt="PUSHCHECK, a blue creature holding a checklist"> | **PUSHCHECK**<br><sub>the inspector</sub> | Checks before you push | Sniffs a repository folder for secrets, stray `.env` files, merge markers, focused tests, debug leftovers and machine-specific paths before they go public. Also comes as a zero-dependency CLI. |
-| <img src=".github/readme/siftling.svg" width="84" alt="SIFTLING, a purple creature holding a sieve"> | **SIFTLING**<br><sub>the sorter</sub> | Tidies up lists | Paste a page, a table or a React component and it finds the repeating items by itself. Pick search, sorting, pages or filters from a drop-down, try them on your own design, then copy the result as HTML, a script tag, React, a React hook or Vue. Got a whole site? Open its folder and SIFTLING adds the code to the right pages for you. No library to install. |
+| <img src=".github/readme/siftling.svg" width="84" alt="SIFTLING, a purple creature holding a sieve"> | **SIFTLING**<br><sub>the sorter</sub> | Adds search to lists | Paste a page, a table or a React component and it finds the repeating items by itself. Pick search, sorting, pages or filters from a drop-down, try them on your own design, then copy the result as HTML, a script tag, React, a React hook or Vue. Got a whole site? Open its folder and SIFTLING adds the code to the right pages for you. No library to install. |
 
 ## A 60-second tour
 
@@ -54,15 +54,15 @@ This is a developer preview, so it isn't on the Chrome Web Store yet. Installing
 **1. Download and extract**
 
 1. Open the [nibfolk website](https://shouvik12.github.io/nibfolk/), click **Chrome extension** at the top, then **Download extension ZIP**.
-2. Save `nibfolk-chrome-0.9.0.zip` in Downloads.
-3. Extract it into its own folder named `nibfolk-chrome-0.9.0`. The files sit at the root of the archive, so don't extract it straight into Downloads.
+2. Save `nibfolk-chrome-0.9.1.zip` in Downloads.
+3. Extract it into its own folder named `nibfolk-chrome-0.9.1`. The files sit at the root of the archive, so don't extract it straight into Downloads.
 
 macOS (Terminal):
 
 ```bash
 cd ~/Downloads
-mkdir -p nibfolk-chrome-0.9.0
-unzip nibfolk-chrome-0.9.0.zip -d nibfolk-chrome-0.9.0
+mkdir -p nibfolk-chrome-0.9.1
+unzip nibfolk-chrome-0.9.1.zip -d nibfolk-chrome-0.9.1
 ```
 
 If Finder already extracted it into a folder, use that folder. **Windows:** right-click the ZIP, choose **Extract All** and pick a dedicated folder. **Linux:** use your archive manager, or `unzip -d` as above.
@@ -72,7 +72,7 @@ If Finder already extracted it into a folder, use that folder. **Windows:** righ
 1. Open desktop Chrome and go to `chrome://extensions`.
 2. Turn on **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`.
-4. Check that nibfolk **0.9.0** appears and is enabled. If an older unpacked version is installed, disable it while you test.
+4. Check that nibfolk **0.9.1** appears and is enabled. If an older unpacked version is installed, disable it while you test.
 5. Click the puzzle-piece icon in the toolbar and pin nibfolk.
 
 Keep the extracted folder where it is while the extension is installed. This build is for desktop Chrome. Safari can use the website but can't install the extension.
@@ -261,6 +261,7 @@ The playground has been tested in Chromium with HTML, text and scanned PDFs, PNG
 
 ## Recent adventures
 
+- **0.9.1** DIFFY dims the timestamps and IDs it ignores, so the real change stands out. FITCHECK's **Replay race** button races again.
 - **0.9** SIFTLING opens whole site folders and adds the code to your pages itself. Its preview in the extension no longer opens a connection when a pasted page contains a frame.
 - **0.8** SIFTLING climbs in with a sieve. Paste a list, get search, sorting and pages in your own design.
 - **0.7.2** PUSHCHECK stops flagging nibfolk's own test fixtures, and a `.pushcheckignore` file lets you exclude intentional fixtures and vendored code from your scans.

@@ -1,4 +1,4 @@
-import {compare} from './compare.mjs'
+import {compare,quiet,STAND} from './compare.mjs'
 import {samples} from './samples.js'
 import {render,imageSample,pixels} from './visual.js'
 
@@ -26,6 +26,7 @@ export function diffy(mask,workspace){
  }
  function show(first=false){
   rows.replaceChildren()
+  const dim=type.value==='Logs'&&$('dIgnore').checked
   const visible=$('dChanges').checked?data.filter(r=>r.kind!=='same'):data
   const idx=visible.findIndex(r=>r.kind!=='same')
   if(first)limit=Math.max(limit,idx+1)
@@ -39,9 +40,20 @@ export function diffy(mask,workspace){
     group.append(label)
    }
    const pair=document.createElement('div');pair.className='dPair '+r.kind
-   const words=r.kind==='changed'&&r.a.raw.length+r.b.raw.length<3000?Diff.diffWordsWithSpace(r.a.raw,r.b.raw,{maxEditLength:150}):null
+   const calm=[r.a,r.b].map(item=>item&&dim&&r.kind!=='same'&&item.n===1&&!item.raw.includes(STAND)?quiet(item.raw):{text:item?.raw||'',ignored:[]})
+   const words=r.kind==='changed'&&r.a.raw.length+r.b.raw.length<3000?Diff.diffWordsWithSpace(calm[0].text,calm[1].text,{maxEditLength:150}):null
    for(const [side,item] of [r.a,r.b].entries()){
-    const cell=document.createElement('div')
+    const cell=document.createElement('div'),left=[...calm[side].ignored]
+    // Puts back what was ignored, dimmed, so only the real change is marked.
+    const write=(text,marked)=>{
+     for(const part of text.split(new RegExp('('+STAND+')'))){
+      const ignored=part===STAND&&left.length
+      if(!part)continue
+      const s=document.createElement(marked&&!ignored?'mark':'span');s.textContent=ignored?left.shift():part
+      if(ignored)s.className='dSkip'
+      cell.append(s)
+     }
+    }
     if(item){
      if(item.line&&item.n===1)cell.append(item.line+'  ')
      if(item.n>1){
@@ -50,9 +62,10 @@ export function diffy(mask,workspace){
      }else if(words){
       for(const w of words){
        if(side?w.removed:w.added)continue
-       const s=document.createElement(w.removed||w.added?'mark':'span');s.textContent=w.value;cell.append(s)
+       write(w.value,w.removed||w.added)
       }
-     }else cell.append(item.raw||'↵')
+     }else if(item.raw)write(calm[side].text,false)
+     else cell.append('↵')
     }
     pair.append(cell)
    }
