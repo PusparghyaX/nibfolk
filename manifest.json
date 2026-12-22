@@ -1,9 +1,9 @@
 {
   "name": "nibfolk",
-  "version": "0.7.2",
+  "version": "0.8.0",
   "manifest_version": 3,
   "incognito": "not_allowed",
-  "description": "Five local developer utilities: protect text, clean documents, fit local models, compare changes and check repositories.",
+  "description": "Six local developer utilities: protect text, clean documents, fit models, compare changes, check repositories and tidy lists.",
   "action": {
     "default_title": "Open nibfolk",
     "default_icon": {
@@ -24,6 +24,11 @@
   ],
   "content_security_policy": {
     "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'none'; connect-src 'self' data: https: http:"
+  },
+  "sandbox": {
+    "pages": [
+      "modules/siftling/stage.html"
+    ]
   },
   "icons": {
     "16": "extension/icons/nibfolk-16.png",

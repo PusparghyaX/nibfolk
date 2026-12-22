@@ -19,7 +19,7 @@ try:
         page_errors = []
         page.on('pageerror',lambda error:page_errors.append(str(error)))
         page.goto(f'http://127.0.0.1:{server.server_port}/')
-        page.wait_for_function("document.querySelector('#cards').children.length===5")
+        page.wait_for_function("document.querySelector('#cards').children.length===6")
         page.fill('#src',original)
         page.click('#run')
         page.wait_for_function("document.querySelector('#out').value.includes('trace_')")
@@ -45,7 +45,7 @@ try:
         page.click('#run')
         page.wait_for_function("document.querySelector('#out').value.includes('trace_')")
         assert 'DemoIndexABC1234567_XYZ' not in page.input_value('#out')
-        assert '0.7.2 preview' in page.locator('footer').inner_text()
+        assert '0.8.0 preview' in page.locator('footer').inner_text()
         assert not page_errors, page_errors
         browser.close()
         print('PASS: real Chromium UI, paste, file, receipt, show-one, restore, extra-masking toggle and version')

@@ -1,10 +1,10 @@
 <p align="center">
-  <img src=".github/readme/banner.svg" width="100%" alt="nibfolk: little creatures, useful jobs. A made-up error log with a class name, hostname, username, password and trace ID goes in, StripSafe swaps them for aliases, and a safe-to-share log comes out. Five creatures stand in a row: StripSafe hides, leantext cleans, FITCHECK fits, DIFFY compares, PUSHCHECK checks.">
+  <img src=".github/readme/banner.svg" width="100%" alt="nibfolk: little creatures, useful jobs. A made-up error log with a class name, hostname, username, password and trace ID goes in, StripSafe swaps them for aliases, and a safe-to-share log comes out. Six creatures stand in a row: StripSafe hides, leantext cleans, FITCHECK fits, DIFFY compares, PUSHCHECK checks, SIFTLING sorts.">
 </p>
 
 <p align="center">
   <b>Little creatures. Useful jobs.</b><br>
-  Five free developer tools that live in your browser tab, work offline and never phone home.
+  Six free developer tools that live in your browser tab, work offline and never phone home.
 </p>
 
 <p align="center">
@@ -13,7 +13,7 @@
   &nbsp;·&nbsp; <a href="https://shouvik12.github.io/nibfolk/trust.html">What stays on your device</a>
 </p>
 
-<p align="center"><sub>v0.7.2 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
+<p align="center"><sub>v0.8.0 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
 
 ---
 
@@ -30,6 +30,7 @@ It's 2 a.m. and production is on fire. You copy 300 lines of logs into an AI cha
 | <img src=".github/readme/fitcheck.svg" width="84" alt="FITCHECK, a yellow creature with ruler marks"> | **FITCHECK**<br><sub>the measurer</sub> | Fits local models | A yellow ruler with opinions. It sizes up your machine (RAM, GPU, memory bandwidth) and shows which of 34 local models fit and roughly how fast they'd run. It never downloads or runs a model; it hands you the Ollama, LM Studio or llama.cpp command instead. |
 | <img src=".github/readme/diffy.svg" width="84" alt="DIFFY, a teal spiky creature with a curly tail"> | **DIFFY**<br><sub>the comparer</sub> | Sees what changed | Lines up before and after: logs, JSON, YAML, Markdown, HTML, plain text, even screenshots pixel by pixel. **Mask both with StripSafe** first, and you can share the diff without sharing the secrets. |
 | <img src=".github/readme/pushcheck.svg" width="84" alt="PUSHCHECK, a blue creature holding a checklist"> | **PUSHCHECK**<br><sub>the inspector</sub> | Checks before you push | Sniffs a repository folder for secrets, stray `.env` files, merge markers, focused tests, debug leftovers and machine-specific paths before they go public. Also comes as a zero-dependency CLI. |
+| <img src=".github/readme/siftling.svg" width="84" alt="SIFTLING, a purple creature holding a sieve"> | **SIFTLING**<br><sub>the sorter</sub> | Tidies up lists | Paste a page, a table or a React component and it finds the repeating items by itself. Pick search, sorting, pages or filters from a drop-down, try them on your own design, then copy the result as HTML, a script tag, React, a React hook or Vue. No library to install. |
 
 ## A 60-second tour
 
@@ -39,28 +40,29 @@ It's 2 a.m. and production is on fire. You copy 300 lines of logs into an AI cha
 4. **FITCHECK:** confirm your machine, pick a category and watch the models race. After a leantext run, **Check model fit** shows which models can swallow that document.
 5. **DIFFY:** pick a mode, press **Try sample**, then **Compare**. **Changes only** hides the matching rows.
 6. **PUSHCHECK:** choose a repository folder, or press **Try sample** to watch it catch a secret, an unignored `.env`, merge markers, a focused test, debug output and machine-specific config.
+7. **SIFTLING:** press **Try sample**, sort and search the list in the preview, then choose a format and press **Copy**. Press **Another sample** for a table and a React component.
 
 > [!TIP]
-> The first visit caches about 24 MiB, OCR included. Let the offline install finish before you take nibfolk on a plane.
+> The first visit caches about 25 MiB, OCR included. Let the offline install finish before you take nibfolk on a plane.
 
 ## Adopt the Chrome extension
 
-Optional, but it gives the folk superpowers. StripSafe gets to review what you paste or attach on six AI chat sites before it leaves your machine (ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity and DeepSeek), and leantext can fetch a URL for you. All five tools also work on the website without it.
+Optional, but it gives the folk superpowers. StripSafe gets to review what you paste or attach on six AI chat sites before it leaves your machine (ChatGPT, Claude, Gemini, Microsoft Copilot, Perplexity and DeepSeek), and leantext can fetch a URL for you. All six tools also work on the website without it.
 
 This is a developer preview, so it isn't on the Chrome Web Store yet. Installing takes about two minutes, and you don't need a server, Node.js, an account or an API key.
 
 **1. Download and extract**
 
 1. Open the [nibfolk website](https://shouvik12.github.io/nibfolk/), click **Chrome extension** at the top, then **Download extension ZIP**.
-2. Save `nibfolk-chrome-0.7.2.zip` in Downloads.
-3. Extract it into its own folder named `nibfolk-chrome-0.7.2`. The files sit at the root of the archive, so don't extract it straight into Downloads.
+2. Save `nibfolk-chrome-0.8.0.zip` in Downloads.
+3. Extract it into its own folder named `nibfolk-chrome-0.8.0`. The files sit at the root of the archive, so don't extract it straight into Downloads.
 
 macOS (Terminal):
 
 ```bash
 cd ~/Downloads
-mkdir -p nibfolk-chrome-0.7.2
-unzip nibfolk-chrome-0.7.2.zip -d nibfolk-chrome-0.7.2
+mkdir -p nibfolk-chrome-0.8.0
+unzip nibfolk-chrome-0.8.0.zip -d nibfolk-chrome-0.8.0
 ```
 
 If Finder already extracted it into a folder, use that folder. **Windows:** right-click the ZIP, choose **Extract All** and pick a dedicated folder. **Linux:** use your archive manager, or `unzip -d` as above.
@@ -70,7 +72,7 @@ If Finder already extracted it into a folder, use that folder. **Windows:** righ
 1. Open desktop Chrome and go to `chrome://extensions`.
 2. Turn on **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`.
-4. Check that nibfolk **0.7.2** appears and is enabled. If an older unpacked version is installed, disable it while you test.
+4. Check that nibfolk **0.8.0** appears and is enabled. If an older unpacked version is installed, disable it while you test.
 5. Click the puzzle-piece icon in the toolbar and pin nibfolk.
 
 Keep the extracted folder where it is while the extension is installed. This build is for desktop Chrome. Safari can use the website but can't install the extension.
@@ -202,6 +204,23 @@ It asks Git for tracked files plus untracked, non-ignored files, runs the same c
 </details>
 
 <details>
+<summary><b>SIFTLING: what you can paste, and what you get back</b></summary>
+
+Paste HTML, a React component (JSX or TSX) or cells copied from a spreadsheet, or open a file along with its `.css`. SIFTLING looks for the largest group of similar items, reads the fields in each one (names, prices, dates, badges) and takes its colors and corners from your design. If it picks the wrong list or field, change it in the options under the drop-down.
+
+- **HTML page** and **script tag** leave your markup exactly as it was and add one script at the end, about 14 KB with no libraries.
+- **React component** and **Vue component** turn the items into a data array and a loop. Click handlers and state from the original aren't carried over.
+- **React hook** is the one for an app with live data: keep your component, pass in your own array and render what comes back.
+
+Everything works on the items already in the page. For thousands of rows on a server, searching and paging belong in your API.
+
+The preview runs in a sandboxed frame. By default, pasted scripts don't run and nothing is loaded from the web, so remote pictures show as grey boxes. Tick **Let the preview load pictures, styles and scripts from the web** to change that. Lists built by a script have to be on the page first: open the page in your browser and copy the list's HTML, or use **Grab**, an optional bookmark that copies one list along with only the CSS it uses.
+
+It works best on lists where every item has the same shape. Boards with several columns, invoices with total rows and pages with no real list can fool it.
+
+</details>
+
+<details>
 <summary><b>Running the tests</b></summary>
 
 From the project root:
@@ -216,6 +235,7 @@ node tests/diffy.mjs
 node tests/pushcheck.mjs
 node tests/pushcheck-cli.mjs
 node tests/pushcheck-self.mjs   # PUSHCHECK scans nibfolk itself: no blockers, exclusions reported
+node tests/siftling.mjs         # reading prices and dates, searching, sorting, paging, no web addresses
 ```
 
 Browser tests need Python Playwright and its Chromium build (set `CHROMIUM` to use a different executable):
@@ -226,6 +246,7 @@ python3 tests/storage-browser.py
 python3 tests/fit-live.py            # FITCHECK live updates, simulated hardware changes
 python3 tests/diffy.py
 python3 tests/pushcheck-browser.py
+python3 tests/siftling.py            # samples, exports, offline use, and a trap server that must never be contacted
 ```
 
 The playground has been tested in Chromium with HTML, text and scanned PDFs, PNG, offline reload, masking and restore. Browser QA for FITCHECK covered all six categories, offline loading, the license badge, the native MXFP4 pick, BF16, copy and the leantext handoff. Native Chrome installation and site-specific interception still need a desktop check, so use a test profile.
@@ -234,6 +255,7 @@ The playground has been tested in Chromium with HTML, text and scanned PDFs, PNG
 
 ## Recent adventures
 
+- **0.8** SIFTLING climbs in with a sieve. Paste a list, get search, sorting and pages in your own design.
 - **0.7.2** PUSHCHECK stops flagging nibfolk's own test fixtures, and a `.pushcheckignore` file lets you exclude intentional fixtures and vendored code from your scans.
 - **0.7** PUSHCHECK joins the crew. THERE!, the tab finder, retires after finding out Chrome already finds your tabs.
 - **0.6.1** StripSafe learns to hide S3 buckets, snapshot indexes and trace IDs.
@@ -248,6 +270,7 @@ nibfolk is licensed under Apache-2.0. Upstream repositories ship unchanged:
 - [leantext](https://github.com/shouvik12/leantext) at `06dbcaf2d3865d35018158bf7bc1a9b166bb2e20`: `vendor/packages.zip` contains the unmodified leantext 0.2.0 package plus unpacked pure-Python wheels (inspect it with `unzip`). The browser adapter uses extractor helpers and checks directly, and a no-result trafilatura adapter selects the upstream markdownify fallback. The desktop router, native OCR, CLI and subprocess paths are skipped.
 - [Pyodide 0.29.3](https://github.com/pyodide/pyodide/tree/0.29.3) (MPL-2.0), the Python stdlib and locked lxml and Pillow wheels, PDF.js 4.10.38, and Tesseract.js 6 with English best-int data. See `notices/`, the wheel metadata and `vendor/pyodide-lock.json` for upstream licensing and versions.
 - DIFFY bundles jsdiff 8.0.4, js-yaml 4.1.1, Marked 17.0.5 and DOMPurify 3.5.1 under `vendor/diffy`, with their license files.
+- SIFTLING bundles React and ReactDOM 18.3.1, Sucrase 3.35.0 and the Tailwind CSS browser build 4.1.13 (all MIT) under `vendor/siftling` for its preview, with their license files.
 - The extension ZIP is packaged in your browser with fflate 0.8.2 (MIT, `vendor/fflate.LICENSE`).
 - FITCHECK is an independent implementation written from the spec, because the supplied fit-check repository wasn't available, so its model set and speed assumptions are new. No model weights ship with nibfolk.
 

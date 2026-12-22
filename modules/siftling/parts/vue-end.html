@@ -1,0 +1,23 @@
+<div class="siftling-end">
+  //#if empty
+  <p v-if="!list.total" class="siftling-none">
+    Nothing matches.
+    <button type="button" class="siftling-button" @click="clear">Clear</button>
+  </p>
+  //#end
+  //#if more
+  <div v-if="list.page < list.pages" class="siftling-pages">
+    <button type="button" class="siftling-button" @click="state.page = list.page + 1">Load more</button>
+  </div>
+  //#end
+  //#if numbers
+  <nav v-if="list.pages > 1" class="siftling-pages" aria-label="Pages">
+    <button type="button" class="siftling-button" aria-label="Previous page" :disabled="list.page === 1" @click="state.page = list.page - 1">‹</button>
+    <template v-for="(n, i) in pageNumbers(list.page, list.pages)" :key="i">
+      <span v-if="n === '…'">…</span>
+      <button v-else type="button" class="siftling-button" :aria-label="`Page ${n}`" :aria-current="n === list.page ? 'page' : undefined" @click="state.page = n">{{ n }}</button>
+    </template>
+    <button type="button" class="siftling-button" aria-label="Next page" :disabled="list.page === list.pages" @click="state.page = list.page + 1">›</button>
+  </nav>
+  //#end
+</div>

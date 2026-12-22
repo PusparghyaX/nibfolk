@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="nibfolk: little creatures, useful jobs. A made-up error log with a class name, hostname, username, password and trace ID goes in; StripSafe swaps them for aliases; a safe-to-share log comes out. Five creatures: StripSafe hides, leantext cleans, FITCHECK fits, DIFFY compares, PUSHCHECK checks.">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 400" width="960" height="400" role="img" aria-label="nibfolk: little creatures, useful jobs. A made-up error log with a class name, hostname, username, password and trace ID goes in; StripSafe swaps them for aliases; a safe-to-share log comes out. Six creatures: StripSafe hides, leantext cleans, FITCHECK fits, DIFFY compares, PUSHCHECK checks, SIFTLING sorts.">
 <defs>
   <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r="1.1" fill="#2d2b26"/></pattern>
   <radialGradient id="glowA" cx="0" cy="0" r="1"><stop offset="0" stop-color="#ff724a" stop-opacity=".16"/><stop offset="1" stop-color="#ff724a" stop-opacity="0"/></radialGradient>
@@ -26,6 +26,7 @@
 .blink-2 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-1.6s}
 .blink-3 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-2.4s}
 .blink-4 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-3.2s}
+.blink-5 .eyes{transform-box:fill-box;transform-origin:center;animation:blink 4s infinite;animation-delay:-3.6s}
 @keyframes halo{0%{opacity:0}4%{opacity:.3}16%{opacity:.3}20%{opacity:0}100%{opacity:0}}
 @keyframes bob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
 @keyframes blink{0%,90%,100%{transform:scaleY(1)}94%{transform:scaleY(.12)}}
@@ -40,38 +41,44 @@
 
 <text x="38" y="76" class="title">nibfolk</text>
 <text x="41" y="104" class="tag">LITTLE CREATURES · USEFUL JOBS</text>
-<text x="40" y="135" class="sub">Five free browser tools that tidy up what you paste</text>
-<text x="40" y="156" class="sub">into AI. Everything stays on your device.</text>
+<text x="40" y="135" class="sub">Six free browser tools for a developer’s odd jobs.</text>
+<text x="40" y="156" class="sub">Everything stays on your device.</text>
 
 <g>
-  <ellipse class="halo" style="animation-delay:0.0s" cx="590" cy="56" rx="36" ry="33" fill="#ff724a"/>
-  <g transform="translate(560 24) scale(.5)"><g class="bob" style="animation-delay:-0.0s"><g class="blink-0"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ff724a" d="M18 82Q10 58 26 36L24 13Q39 13 50 26Q64 22 75 26L95 12L92 39Q110 66 97 84Q86 100 43 96Q24 95 18 82Z"/><rect x="27" y="40" width="65" height="28" rx="14" fill="#242320"/><path d="M51 76q7 6 13 0"/><path fill="white" d="M81 68l16-6 16 6q1 21-16 29-17-8-16-29Z"/><path d="M90 77l5 5 10-11"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
-  <text x="590" y="102" text-anchor="middle" class="name" fill="#ff724a">StripSafe</text>
-  <text x="590" y="117" text-anchor="middle" class="verb">hides</text>
+  <ellipse class="halo" style="animation-delay:0s" cx="515" cy="56" rx="36" ry="33" fill="#ff724a"/>
+  <g transform="translate(485 24) scale(.5)"><g class="bob" style="animation-delay:-0.0s"><g class="blink-0"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ff724a" d="M18 82Q10 58 26 36L24 13Q39 13 50 26Q64 22 75 26L95 12L92 39Q110 66 97 84Q86 100 43 96Q24 95 18 82Z"/><rect x="27" y="40" width="65" height="28" rx="14" fill="#242320"/><path d="M51 76q7 6 13 0"/><path fill="white" d="M81 68l16-6 16 6q1 21-16 29-17-8-16-29Z"/><path d="M90 77l5 5 10-11"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="515" y="102" text-anchor="middle" class="name" fill="#ff724a">StripSafe</text>
+  <text x="515" y="117" text-anchor="middle" class="verb">hides</text>
 </g>
 <g>
-  <ellipse class="halo" style="animation-delay:-9.6s" cx="665" cy="56" rx="36" ry="33" fill="#90ca63"/>
-  <g transform="translate(635 24) scale(.5)"><g class="bob" style="animation-delay:-0.6s"><g class="blink-1"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#90ca63" d="M10 80Q10 59 26 52Q20 31 43 30Q53 3 75 24Q104 17 99 46Q119 58 106 82Q95 101 32 95Q14 94 10 80Z"/><path fill="#232320" d="M40 64q18 4 38-1Q62 96 40 64Z"/><path fill="white" d="M45 68l28-4 12 30-30 4Z"/><path d="M55 76l14-2m-11 9 14-2"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
-  <text x="665" y="102" text-anchor="middle" class="name" fill="#90ca63">leantext</text>
-  <text x="665" y="117" text-anchor="middle" class="verb">cleans</text>
+  <ellipse class="halo" style="animation-delay:-10s" cx="590" cy="56" rx="36" ry="33" fill="#90ca63"/>
+  <g transform="translate(560 24) scale(.5)"><g class="bob" style="animation-delay:-0.5s"><g class="blink-1"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#90ca63" d="M10 80Q10 59 26 52Q20 31 43 30Q53 3 75 24Q104 17 99 46Q119 58 106 82Q95 101 32 95Q14 94 10 80Z"/><path fill="#232320" d="M40 64q18 4 38-1Q62 96 40 64Z"/><path fill="white" d="M45 68l28-4 12 30-30 4Z"/><path d="M55 76l14-2m-11 9 14-2"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="590" y="102" text-anchor="middle" class="name" fill="#90ca63">leantext</text>
+  <text x="590" y="117" text-anchor="middle" class="verb">cleans</text>
 </g>
 <g>
-  <ellipse class="halo" style="animation-delay:-7.2s" cx="740" cy="56" rx="36" ry="33" fill="#ffd251"/>
-  <g transform="translate(710 24) scale(.5)"><g class="bob" style="animation-delay:-1.2s"><g class="blink-2"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ffd251" d="M22 82Q10 69 20 42Q26 18 57 20Q90 16 99 47L100 78Q98 96 78 95H33Q24 94 22 82Z"/><path d="M22 38Q51 22 95 36L98 25Q57 11 21 26Z" fill="#fff7da"/><path d="M35 23v7m12-9v5m12-6v8m12-6v5m11-4v7M51 65q7 6 14 0"/><rect x="13" y="75" width="95" height="18" rx="5" fill="white"/><path d="M25 76v8m11-8v4m12-4v8m12-8v4m12-4v8m12-8v4m12-4v8"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
-  <text x="740" y="102" text-anchor="middle" class="name" fill="#ffd251">FITCHECK</text>
-  <text x="740" y="117" text-anchor="middle" class="verb">fits</text>
+  <ellipse class="halo" style="animation-delay:-8s" cx="665" cy="56" rx="36" ry="33" fill="#ffd251"/>
+  <g transform="translate(635 24) scale(.5)"><g class="bob" style="animation-delay:-1.0s"><g class="blink-2"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#ffd251" d="M22 82Q10 69 20 42Q26 18 57 20Q90 16 99 47L100 78Q98 96 78 95H33Q24 94 22 82Z"/><path d="M22 38Q51 22 95 36L98 25Q57 11 21 26Z" fill="#fff7da"/><path d="M35 23v7m12-9v5m12-6v8m12-6v5m11-4v7M51 65q7 6 14 0"/><rect x="13" y="75" width="95" height="18" rx="5" fill="white"/><path d="M25 76v8m11-8v4m12-4v8m12-8v4m12-4v8m12-8v4m12-4v8"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="665" y="102" text-anchor="middle" class="name" fill="#ffd251">FITCHECK</text>
+  <text x="665" y="117" text-anchor="middle" class="verb">fits</text>
 </g>
 <g>
-  <ellipse class="halo" style="animation-delay:-4.8s" cx="815" cy="56" rx="36" ry="33" fill="#47c7ba"/>
-  <g transform="translate(785 24) scale(.5)"><g class="bob" style="animation-delay:-1.8s"><g class="blink-3"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#47c7ba" d="M14 67Q6 39 32 28L43 13 54 24 71 13 76 27Q103 40 91 68C129 51 118 103 91 94L75 88 73 97H59L57 88H39L31 97H17L24 83Z"/><path d="M97 80q10 6 10-4t-14-4M42 72q14 11 27-2"/><path fill="#fff" d="M18 63L4 52v22Z"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
-  <text x="815" y="102" text-anchor="middle" class="name" fill="#47c7ba">DIFFY</text>
-  <text x="815" y="117" text-anchor="middle" class="verb">compares</text>
+  <ellipse class="halo" style="animation-delay:-6s" cx="740" cy="56" rx="36" ry="33" fill="#47c7ba"/>
+  <g transform="translate(710 24) scale(.5)"><g class="bob" style="animation-delay:-1.5s"><g class="blink-3"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#47c7ba" d="M14 67Q6 39 32 28L43 13 54 24 71 13 76 27Q103 40 91 68C129 51 118 103 91 94L75 88 73 97H59L57 88H39L31 97H17L24 83Z"/><path d="M97 80q10 6 10-4t-14-4M42 72q14 11 27-2"/><path fill="#fff" d="M18 63L4 52v22Z"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="740" y="102" text-anchor="middle" class="name" fill="#47c7ba">DIFFY</text>
+  <text x="740" y="117" text-anchor="middle" class="verb">compares</text>
 </g>
 <g>
-  <ellipse class="halo" style="animation-delay:-2.4s" cx="890" cy="56" rx="36" ry="33" fill="#72b8ef"/>
-  <g transform="translate(860 24) scale(.5)"><g class="bob" style="animation-delay:-2.4s"><g class="blink-4"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#72b8ef" d="M18 84Q10 61 24 39Q33 22 52 23L60 10L68 23Q91 24 100 44Q110 68 97 86Q86 99 58 97Q27 99 18 84Z"/><path fill="#fff" d="M30 64h59v34H30Z"/><path d="M41 74h26m-26 10h18m18-10 5 5 10-13"/><path fill="#ffd251" d="M19 53 7 61l12 8Z"/><path d="M51 55q7 6 14 0"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
-  <text x="890" y="102" text-anchor="middle" class="name" fill="#72b8ef">PUSHCHECK</text>
-  <text x="890" y="117" text-anchor="middle" class="verb">checks</text>
+  <ellipse class="halo" style="animation-delay:-4s" cx="815" cy="56" rx="36" ry="33" fill="#72b8ef"/>
+  <g transform="translate(785 24) scale(.5)"><g class="bob" style="animation-delay:-2.0s"><g class="blink-4"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#72b8ef" d="M18 84Q10 61 24 39Q33 22 52 23L60 10L68 23Q91 24 100 44Q110 68 97 86Q86 99 58 97Q27 99 18 84Z"/><path fill="#fff" d="M30 64h59v34H30Z"/><path d="M41 74h26m-26 10h18m18-10 5 5 10-13"/><path fill="#ffd251" d="M19 53 7 61l12 8Z"/><path d="M51 55q7 6 14 0"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="815" y="102" text-anchor="middle" class="name" fill="#72b8ef">PUSHCHECK</text>
+  <text x="815" y="117" text-anchor="middle" class="verb">checks</text>
+</g>
+<g>
+  <ellipse class="halo" style="animation-delay:-2s" cx="890" cy="56" rx="36" ry="33" fill="#b38bf0"/>
+  <g transform="translate(860 24) scale(.5)"><g class="bob" style="animation-delay:-2.5s"><g class="blink-5"><ellipse cx="60" cy="98" rx="44" ry="6" opacity=".14"/><g stroke="#232320" stroke-width="3.4" stroke-linejoin="round" stroke-linecap="round" fill="none"><path fill="#b38bf0" d="M20 86Q9 66 23 44L18 22Q33 22 41 30Q59 20 78 30Q87 21 102 22L97 45Q111 67 99 86Q88 99 59 98Q29 99 20 86Z"/><path d="M51 65q7 6 14 0"/><path fill="#fff" d="M22 74H98Q94 101 60 101T22 74Z"/><path d="M36 82h48m-41 8h34"/><path d="M98 74l15-9"/><path fill="#ffd251" d="M31 66h11v8H31ZM76 65h12v9H76Z"/><g class="eyes" fill="white"><ellipse cx="47" cy="51" rx="10" ry="12"/><ellipse cx="69" cy="51" rx="10" ry="12"/><path stroke-width="8" d="M50 50v4m22-4v4"/></g></g></g></g></g>
+  <text x="890" y="102" text-anchor="middle" class="name" fill="#b38bf0">SIFTLING</text>
+  <text x="890" y="117" text-anchor="middle" class="verb">sorts</text>
 </g>
 
 <g class="s1">

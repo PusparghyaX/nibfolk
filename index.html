@@ -3,6 +3,7 @@
 <link rel="stylesheet" href="modules/fitcheck/style.css">
 <link rel=stylesheet href="modules/diffy/style.css">
 <link rel=stylesheet href="modules/pushcheck/style.css">
+<link rel=stylesheet href="modules/siftling/style.css">
 <header><strong><i>••</i> nibfolk</strong><span class=privacy>● &nbsp; Processed locally</span><button id=settings aria-label=Settings>⚙</button><button class=dark id=get>Chrome extension ↓</button></header>
 <main><h1>Little creatures. Useful jobs.</h1>
 <div id=cards></div>
@@ -55,7 +56,8 @@
 <div class=bar><label style="font-size:13px"><input id=ops type=checkbox checked> Extra log masking</label><button id="checkDoc" hidden>Check model fit →</button><button id=restore>↶ Restore reply</button><button id=run class=dark>Protect text →</button></div>
 <div id=details></div></section>
 <section id=pushcheck aria-label="PUSHCHECK repository sanity check" hidden></section>
-<footer><a href=trust.html>Privacy</a> · <a href=https://github.com/shouvik12/stackstrip>StackStrip ↗</a> · <a href=https://github.com/shouvik12/leantext>leantext ↗</a><span>0.7.2 preview · Apache-2.0</span></footer>
+<section id=siftling aria-label="SIFTLING list helper" hidden></section>
+<footer><a href=trust.html>Privacy</a> · <a href=https://github.com/shouvik12/stackstrip>StackStrip ↗</a> · <a href=https://github.com/shouvik12/leantext>leantext ↗</a><span>0.8.0 preview · Apache-2.0</span></footer>
 </main>
 <dialog id=prefs><form method=dialog><button style="float:right">Close ×</button></form><h2>Settings</h2>
 <label><input type=checkbox id=night> Dark theme</label><p>Import .stackstrip.json rules</p><input type=file id=rules accept=.json><p id=info></p>
@@ -63,7 +65,7 @@
 <button id="forgetMachine">Forget FITCHECK machine</button><button id=guard>Enable AI paste &amp; file review</button><button id=clear>Clear everything</button></dialog>
 <dialog id=install aria-labelledby="installTitle"><form method=dialog><button style="float:right">Close ×</button></form>
 <h2 id="installTitle">Chrome extension</h2>
-<p>All five tools work on this website. The optional desktop Chrome extension adds AI paste and file review, plus URL fetching with your permission.</p>
+<p>All six tools work on this website. The optional desktop Chrome extension adds AI paste and file review, plus URL fetching with your permission.</p>
 <p id="safariNote" hidden>Using Safari? You can download the ZIP here, then open Chrome to install it. This build does not run in Safari.</p>
 <button class="dark" id="downloadExt">Download extension ZIP</button>
 <p id="downloadStatus" role="status"></p>

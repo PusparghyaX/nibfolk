@@ -1,6 +1,7 @@
 import {diffy} from '../modules/diffy/ui.js'
 import {fitter} from '../modules/fitcheck/ui.js'
 import {pushcheck} from '../modules/pushcheck/ui.js'
+import {siftling} from '../modules/siftling/ui.js'
 import {draw} from '../core/folk.js'
 import {pref} from '../core/storage.js'
 import {clean} from '../modules/leantext/index.js'
@@ -8,20 +9,22 @@ import {protect,restore} from '../modules/stripsafe/index.js'
 import {htmlSample,textSample} from '../modules/stripsafe/sample.js'
 const $=id=>document.getElementById(id),ext=location.protocol==='chrome-extension:',src=$('src'),out=$('out'),status=$('receipt')
 let mode=0,file,rules=await pref('rules')||{},keep=[],raw='',stats='',busy=false
-const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push']]
+const tools=[['StripSafe','Hide private details'],['leantext','Clean up documents'],['FITCHECK','Fit local models'],['DIFFY','See what changed'],['PUSHCHECK','Check before push'],['SIFTLING','Tidy up lists']]
 $('cards').innerHTML=tools.map(([name,job],i)=>'<button>'+draw(i)+'<span><b>'+name+'</b>'+job+'</span></button>').join('')
 const repoCheck=pushcheck($('pushcheck'))
-const cardModes=[0,1,3,5,6]
+const sifter=siftling($('siftling'))
+const cardModes=[0,1,3,5,6,7]
 const fit=fitter(()=>select(1))
 diffy(s=>protect(s,rules,[],$('ops').checked).text,()=>src.value)
 $('checkDoc').onclick=()=>select(3)
 function reset(){ $('checkDoc').hidden=true;out.value='';status.textContent='';$('details').replaceChildren();keep=[];stats=''}
 function select(i){
  if(busy)return
- $('diffy').hidden=i!==5;$('fit').hidden=i!==3;$('desk').hidden=i>=3;$('pushcheck').hidden=i!==6
+ $('diffy').hidden=i!==5;$('fit').hidden=i!==3;$('desk').hidden=i>=3;$('pushcheck').hidden=i!==6;$('siftling').hidden=i!==7
  Array.from($('cards').children).forEach((b,j)=>b.classList.toggle('on',cardModes[j]===i||(i===2&&j<2)))
  if(i===6){repoCheck.open();return}
  repoCheck.close()
+ if(i===7){sifter.open();return}
  if(i===5)return; if(i===3){fit.open();return}
  mode=i;$('ops').parentElement.hidden=i===1;reset()
  document.querySelectorAll('nav button').forEach((b,j)=>b.classList.toggle('on',i===j))
@@ -140,7 +143,7 @@ $('downloadExt').onclick=async()=>{
   const zip=zipSync(files,{level:0})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
-  a.download='nibfolk-chrome-0.7.2.zip'
+  a.download='nibfolk-chrome-0.8.0.zip'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   note.textContent='ZIP ready. Check Downloads, then follow the steps below.'

@@ -1,8 +1,7 @@
 #cards {
-  grid-template-columns: repeat(3, minmax(0, 1fr));
   gap: 14px;
 }
-#cards button:last-child {
+#cards button:nth-child(5) {
   background: #ffe5a1;
 }
 #cards button {
@@ -223,9 +222,6 @@
   cursor: pointer;
 }
 @media (max-width: 1000px) {
-  #cards {
-    grid-template-columns: repeat(3, 1fr);
-  }
   #cards svg {
     width: 82px;
   }

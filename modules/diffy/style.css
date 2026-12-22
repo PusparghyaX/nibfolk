@@ -1,5 +1,5 @@
-@media(min-width:761px){#cards{grid-template-columns:repeat(4,1fr);gap:12px}#cards b{font-size:clamp(17px,2vw,23px)}#cards span{font-size:13px}#cards svg{width:34%}}
-@media(min-width:761px) and (max-width:925px){#cards{grid-template-columns:repeat(2,1fr)}#cards svg{width:70px}}
+@media(min-width:761px){#cards{gap:12px}#cards b{font-size:clamp(17px,2vw,23px)}#cards span{font-size:13px}#cards svg{width:34%}}
+@media(min-width:761px) and (max-width:925px){#cards button{grid-column:span 3}#cards svg{width:70px}}
 #cards button:nth-child(3){background:#e2d8ff}#cards button:nth-child(4){background:#b2ede3}
 #diffy .bar,#diffy .row{flex-wrap:wrap}
 #diffy select{background:var(--card);color:inherit;padding:9px;border:1px solid var(--line);border-radius:9px;font:inherit}

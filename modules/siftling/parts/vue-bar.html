@@ -1,0 +1,18 @@
+<div class="siftling-bar" role="search">
+  //#if search
+  <input v-model="state.query" class="siftling-field" type="search" aria-label="Search" :placeholder="`Search ${items.length} items`" />
+  //#end
+  //#if filter
+  <select v-for="f in opts.fields.filter((f) => f.filter)" :key="f.key" v-model="state.picks[f.key]" class="siftling-field" :aria-label="`Filter by ${f.label}`">
+    <option value="">{{ f.label }}: all</option>
+    <option v-for="v in choices(items.map((row) => String(row[f.key] ?? '')))" :key="v">{{ v }}</option>
+  </select>
+  //#end
+  //#if menu
+  <select v-model="state.sort" class="siftling-field" aria-label="Sort">
+    <option value="">Original order</option>
+    <option v-for="c in sortChoices(opts.fields)" :key="c.value" :value="c.value">{{ c.label }}</option>
+  </select>
+  //#end
+  <span class="siftling-count" role="status">{{ countText(list) }}</span>
+</div>
