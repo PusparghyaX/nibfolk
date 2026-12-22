@@ -1,6 +1,7 @@
 import {pref} from '../../core/storage.js'
 import {OUTPUTS,cssOf,engineOf,flagsOf,loadParts,optsOf,pascal} from './codegen.mjs'
 import {samples} from './samples.js'
+import {siteFolder} from './folder.js'
 
 const ext=location.protocol==='chrome-extension:'
 const esc=value=>String(value).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';')
@@ -20,9 +21,17 @@ const script=(code,nonce)=>`<script nonce="${nonce}">${code.replace(/<\/script/g
 export function siftling(root){
   root.innerHTML=`
     <div class="sfTop"><div><h2>SIFTLING</h2><p>Adds search, sorting and pages to a list you already have.</p></div>
-      <div class="sfRow"><button id="sfSample">Try sample</button><button id="sfOpen">Open file</button><input type="file" id="sfFile" accept=".html,.htm,.jsx,.tsx,.js,.txt,.css" multiple hidden></div></div>
+      <div class="sfRow"><button id="sfSample">Try sample</button><button id="sfOpen">Open file</button><button id="sfFolder">Open site folder</button><input type="file" id="sfFile" accept=".html,.htm,.jsx,.tsx,.js,.txt,.css" multiple hidden><input type="file" id="sfDir" webkitdirectory multiple hidden></div></div>
     <div class="sfGrid">
       <div>
+        <div id="sfSite" hidden>
+          <div class="sfSiteTop"><span class="sfStep">1 &nbsp; Choose a page</span><button id="sfShut">Close folder</button></div>
+          <p class="sfSiteName"><b id="sfSiteName"></b> <span id="sfSiteSay" role="status"></span></p>
+          <div id="sfPages" class="sfPages"></div>
+          <details id="sfRest" hidden><summary></summary><div id="sfRestList" class="sfPages"></div></details>
+          <p id="sfSiteNote"></p>
+        </div>
+        <div id="sfPaste">
         <label class="sfStep" for="sfSrc">1 &nbsp; Paste your page or list</label>
         <textarea id="sfSrc" spellcheck="false" autocapitalize="off" autocomplete="off" placeholder="HTML, a React component, or a table copied from a web page or spreadsheet"></textarea>
         <p id="sfSay" role="status"></p>
@@ -30,6 +39,7 @@ export function siftling(root){
           <p>Use this on your own site, on a computer.</p>
           <ol><li>Drag this to your bookmarks bar: <a id="sfGrabLink" href="#" draggable="true">Grab for SIFTLING</a></li><li>Open your site, press the bookmark, then click your list.</li><li>Come back and paste.</li></ol>
           <p>No bookmarks bar? Run the code in your page's Console instead.</p><button id="sfGrabCopy">Copy the Grab code</button></details>
+        </div>
         <div id="sfOptions" hidden>
           <span class="sfStep" id="sfAddLabel">2 &nbsp; Choose what to add</span>
           <div class="sfMenu"><button id="sfAdd" class="dark" aria-expanded="false" aria-controls="sfPanel" aria-describedby="sfAddLabel"></button><div id="sfPanel" hidden></div></div>
@@ -45,12 +55,14 @@ export function siftling(root){
       </div>
     </div>
     <div id="sfTake" hidden>
-      <div class="sfRow"><span class="sfStep">3 &nbsp; Take the code</span><select id="sfOut" aria-label="Code format"></select><button id="sfCopy" class="dark">Copy</button><button id="sfSave">↓ Save</button><small id="sfSize"></small></div>
-      <p id="sfNote"></p><pre id="sfCode" tabindex="0"></pre>
+      <div class="sfRow"><span class="sfStep" id="sfThree">3 &nbsp; Take the code</span><button id="sfPutIn" class="dark sfPut"></button><button id="sfPutOut" class="sfPut">Remove</button><button id="sfZip" class="sfPut"></button><select id="sfOut" aria-label="Code format"></select><button id="sfCopy" class="dark">Copy</button><button id="sfSave">↓ Save</button><small id="sfSize"></small></div>
+      <label class="sfCheck sfPut" id="sfAlso"><input type="checkbox" id="sfAlsoOn"><span><span id="sfAlsoText"></span><small id="sfAlsoList"></small></span></label>
+      <p id="sfNote" role="status"></p><pre id="sfCode" tabindex="0"></pre>
     </div>`
   const $=id=>root.querySelector('#'+id)
-  let S={src:'',css:'',on:{search:true,sort:true,page:true,filter:false},size:0,more:false,start:'',pick:0,edits:{},out:'html',web:false}
-  let found=null,M=null,frame=null,typing=0,slow=0,result='',ready=null,ticket=0
+  let S={src:'',css:'',on:{search:true,sort:true,page:true,filter:false},size:0,more:false,start:'',pick:0,edits:{},out:'html',web:false,view:'',away:0}
+  let found=null,M=null,frame=null,typing=0,slow=0,result='',ready=null,ticket=0,folder=null
+  const probes=new Map()
 
   function message(title,...lines){
     clearTimeout(slow)
@@ -63,26 +75,54 @@ export function siftling(root){
     $('sfSay').textContent=S.src.trim()?title+'.':'';paint()
   }
 
+  // Until the person allows it, pasted scripts don't run and nothing is fetched. Only our own nonced scripts work.
+  function stage(body,{parts,nonce,job,head='',css='',web=false,margin='16px'}){
+    const all={search:1,sort:1,filter:1,heads:1,menu:1,numbers:1,more:1,empty:1}
+    // Browsers can connect to a frame or a hinted address before they apply the policy, so those addresses are taken out too.
+    if(!web)body=body.replace(/<(?:iframe|frame|embed)\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi,tag=>tag.replace(/([\s"'])src\s*=/gi,'$1data-src=')).replace(/<link\b(?:[^>"']|"[^"]*"|'[^']*')*>/gi,tag=>/\brel\s*=\s*["']?[^"'>]*\b(preconnect|dns-prefetch|prefetch|preload|modulepreload|prerender)\b/i.test(tag)?'':tag)
+    const rule=web?'':`<meta http-equiv="x-dns-prefetch-control" content="off"><meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; form-action 'none'">`
+    return '<!DOCTYPE html><meta charset="utf-8">'+rule+'<meta name="viewport" content="width=device-width"><style>:where(body){margin:'+margin+';font-family:system-ui,sans-serif}img[data-siftling-gone]{background:#d9d9d9;min-width:24px;min-height:24px;content:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'4\' height=\'3\'/%3E")}</style>'
+      +(css?`<style>${css.replace(/<\/style/gi,'<\\/style')}</style>`:'')+head
+      +`<script type="application/json" id="siftling-job">${JSON.stringify(job).replace(/</g,'\\u003c')}<\/script>`+script(parts.harness.replace('/*CORE*/',()=>engineOf(all)),nonce)
+      +body.replace(/^\s*<!doctype[^>]*>/i,'').replace(/<meta[^>]+http-equiv=["']?(refresh|content-security-policy|x-dns-prefetch-control)[^>]*>/gi,'')
+  }
+  const onceOnly=()=>[...crypto.getRandomValues(new Uint8Array(12))].map(n=>n.toString(16).padStart(2,'0')).join('')
+  function framed(page,props){
+    const el=Object.assign(document.createElement('iframe'),props)
+    el.setAttribute('sandbox','allow-scripts')
+    if(ext){el.src=new URL('./stage.html',import.meta.url).href;el.page=page}else el.srcdoc=page
+    return el
+  }
+  // Reads one page of a folder out of sight, with the same finder the preview uses.
+  async function probe(html){
+    const parts=await(ready??=loadParts()),el=framed(stage(html,{parts,nonce:onceOnly(),job:{scan:1}}),{className:'sfProbe',tabIndex:-1,ariaHidden:'true'})
+    return new Promise(done=>{
+      const end=m=>{clearTimeout(late);probes.delete(el);el.remove();done({n:m.n||0,thing:m.thing||'',fit:m.fit||0,full:m.full||0,all:m.all||0})}
+      const late=setTimeout(end,8000,{})
+      probes.set(el,end);root.append(el)
+    })
+  }
+
   async function load(){
     const mine=++ticket
     S.pick=0;S.edits={};S.size=0;S.start='';M=found=null
     $('sfWarn').textContent='';frame?.remove();frame=null
-    let src=S.src.trim()
-    if(!src)return stop('Paste a page, a list or a table to start','Or press Try sample. Everything stays in this browser.')
+    let src=(S.view||S.src).trim()
+    if(!src)return folder.active?stop('Your page will show here'):stop('Paste a page, a list or a table to start','Or press Try sample. Have a whole site? Press Open site folder. Everything stays in this browser.')
     if(!/<[a-z!]/i.test(src))return stop('That doesn’t look like markup','Paste HTML or a React component, or copy a table from a web page or spreadsheet and paste it here.')
-    if(/\bv-for=|<script setup|\{#each|\*ngFor|@for\s*\(|\{%\s*for|<\?php/.test(src))return stop('This is a template, so the items aren’t in it yet','Open your page in a browser, right-click the list, choose Inspect, then Copy outerHTML, and paste that here.')
-    S.jsx=/className=|=>\s*\(?\s*<|\.map\(\s*\(|export\s+default|^\s*import\s.+from\s/m.test(src)&&!/<!doctype|<html/i.test(src)
+    if(!S.view&&/\bv-for=|<script setup|\{#each|\*ngFor|@for\s*\(|\{%\s*for|<\?php/.test(src))return stop('This is a template, so the items aren’t in it yet','Open your page in a browser, right-click the list, choose Inspect, then Copy outerHTML, and paste that here.')
+    S.jsx=!S.view&&/className=|=>\s*\(?\s*<|\.map\(\s*\(|export\s+default|^\s*import\s.+from\s/m.test(src)&&!/<!doctype|<html/i.test(src)
     if(!S.jsx&&/^\s*<(tr|t[dh]|tbody|thead)\b/i.test(src))src='<table>\n'+src+'\n</table>'
     if(!S.jsx&&/^\s*<li\b/i.test(src))src='<ul>\n'+src+'\n</ul>'
     S.html=src
     const own=/tailwindcss/.test(src)
-    S.tailwind=!own&&new Set(src.match(TAILWIND)||[]).size>4&&(S.jsx||!/<style|rel=["']?stylesheet/i.test(src))
+    S.tailwind=!S.view&&!own&&new Set(src.match(TAILWIND)||[]).size>4&&(S.jsx||!/<style|rel=["']?stylesheet/i.test(src))
     $('sfSay').textContent=$('sfWhat').textContent=S.jsx?'Rendering your component…':'Reading your page…'
     message('')
     try{
       const parts=await(ready??=loadParts())
-      const nonce=[...crypto.getRandomValues(new Uint8Array(12))].map(n=>n.toString(16).padStart(2,'0')).join('')
-      const job={tailwind:S.tailwind||(own&&S.web)}
+      const nonce=onceOnly()
+      const job={tailwind:S.tailwind||(own&&S.web),web:S.web}
       let head=''
       if(S.jsx){
         const {transform}=await import('../../vendor/siftling/sucrase.min.mjs')
@@ -92,18 +132,11 @@ export function siftling(root){
       }
       if(S.tailwind)head+=script(await lib('tailwind.min.js'),nonce)
       if(mine!==ticket)return
-      const all={search:1,sort:1,filter:1,heads:1,menu:1,numbers:1,more:1,empty:1}
-      // Until the person allows it, pasted scripts don't run and nothing is fetched. Only our own nonced scripts work.
-      const rule=S.web?'':`<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'nonce-${nonce}'; style-src 'unsafe-inline'; img-src data: blob:; font-src data:; form-action 'none'">`
-      const page='<!DOCTYPE html><meta charset="utf-8">'+rule+'<meta name="viewport" content="width=device-width"><style>:where(body){margin:'+(S.tailwind?0:'16px')+';font-family:system-ui,sans-serif}img[data-siftling-gone]{background:#d9d9d9;min-width:24px;min-height:24px;content:url("data:image/svg+xml,%3Csvg xmlns=\'http://www.w3.org/2000/svg\' width=\'4\' height=\'3\'/%3E")}</style>'
-        +(S.css?`<style>${S.css.replace(/<\/style/gi,'<\\/style')}</style>`:'')+head
-        +`<script type="application/json" id="siftling-job">${JSON.stringify(job).replace(/</g,'\\u003c')}<\/script>`+script(parts.harness.replace('/*CORE*/',()=>engineOf(all)),nonce)
-        +(S.jsx?'':src.replace(/^\s*<!doctype[^>]*>/i,'').replace(/<meta[^>]+http-equiv=["']?refresh[^>]*>/gi,''))
-      frame=Object.assign(document.createElement('iframe'),{id:'sfFrame',title:'Live preview of your page'})
-      frame.setAttribute('sandbox','allow-scripts')
-      if(ext){frame.src=new URL('./stage.html',import.meta.url).href;frame.page=page}else frame.srcdoc=page
+      const page=stage(S.jsx?'':src,{parts,nonce,job,head,css:S.css,web:S.web,margin:S.tailwind?0:'16px'})
+      frame=framed(page,{id:'sfFrame',title:'Live preview of your page'})
       $('sfSlot').replaceChildren(frame)
-      const sheets=S.jsx||S.css||S.web?[]:[...new DOMParser().parseFromString(src,'text/html').querySelectorAll('link[rel~="stylesheet"][href]')].map(l=>l.getAttribute('href').split(/[?#]/)[0].split('/').pop()).filter(Boolean)
+      if(S.view&&S.away&&!S.web)$('sfWarn').textContent='Some of this page’s styling comes from the web. Tick the box below to see it with that too.'
+      const sheets=S.jsx||S.css||S.web||S.view?[]:[...new DOMParser().parseFromString(src,'text/html').querySelectorAll('link[rel~="stylesheet"][href]')].map(l=>l.getAttribute('href').split(/[?#]/)[0].split('/').pop()).filter(Boolean)
       S.sheets=sheets.length
       if(sheets.length)$('sfWarn').textContent=sheets[0]+(sheets.length>1?` and ${sheets.length-1} more`:'')+' isn’t part of what you pasted, so some styling may be missing. Add the .css file with Open file and the controls will match your page.'
       slow=setTimeout(()=>stop('Couldn’t read that','Check for an unclosed tag, or paste just the list on its own.'),20000)
@@ -113,18 +146,21 @@ export function siftling(root){
   }
 
   addEventListener('message',e=>{
-    if(!frame||e.source!==frame.contentWindow||!e.data)return
-    const m=e.data
-    if(m.siftlingStage&&frame.page){const page=frame.page;frame.page=null;frame.contentWindow.postMessage({siftlingPage:page},'*');return}
+    if(!e.data||!e.source)return
+    const m=e.data,from=[frame,...probes.keys()].find(el=>el&&el.contentWindow===e.source)
+    if(!from)return
+    if(m.siftlingStage&&from.page){const page=from.page;from.page=null;from.contentWindow.postMessage({siftlingPage:page},'*');return}
+    if(from!==frame){if(m.siftling&&/scanned|error/.test(m.type))probes.get(from)(m);return}
     if(!m.siftling)return
-    if(m.type==='images'&&!S.sheets)$('sfWarn').textContent='Pictures from the web show as grey boxes here. They’re unchanged in your code.'
+    if(m.type==='images'&&!S.sheets)$('sfWarn').textContent=(S.view?'Pictures that aren’t in the folder':'Pictures from the web')+' show as grey boxes here. They’re unchanged in your '+(S.view?'page.':'code.')
     if(m.type==='size'&&m.h>0)frame.style.height=Math.max(280,Math.min(620,Math.ceil(m.h)))+'px'
     if(m.type==='error')stop(S.jsx?'Your component didn’t render':'Something in that page stopped',String(m.text).slice(0,300),...(S.jsx?['If it needs props or live data, open it in your browser, right-click the list, choose Inspect, then Copy outerHTML, and paste that instead.']:[]))
-    if(m.type==='none')stop('No repeating items found','Paste at least two cards, rows or list items that share the same structure.',...(!S.web&&/<script/i.test(S.src)?['If a script on the page builds the list, tick the box below to let it run.']:[]))
+    if(m.type==='none'&&S.view)stop('No repeating items on this page','Choose another page. If a script builds the list, use Grab on the finished page instead.')
+    else if(m.type==='none')stop('No repeating items found','Paste at least two cards, rows or list items that share the same structure.',...(!S.web&&/<script/i.test(S.src)?['If a script on the page builds the list, tick the box below to let it run.']:[]))
     if(m.type==='found'){
       found=m;S.pick=m.chosen
       const n=m.picks.length
-      if(!S.size)S.size=m.thing==='cards'&&n>8?(n>60?24:n>20?12:6):n>60?20:n>20?10:n>8?5:Math.max(1,Math.ceil(n/2))
+      if(!S.size)S.size=(m.thing==='cards'||m.grid)&&n>8?(n>60?24:n>20?12:6):n>60?20:n>20?10:n>8?5:Math.max(1,Math.ceil(n/2))
       message('');run()
     }
   })
@@ -157,16 +193,17 @@ export function siftling(root){
       +(S.on.page?`<label>Items per page<select id="sfPer">${sizes.map(n=>`<option${n===S.size?' selected':''}>${n}</option>`).join('')}</select></label><label>Page control<select id="sfMore"><option value="">Numbered pages</option><option value="1"${S.more?' selected':''}>Load more button</option></select></label>`:'')
       +(S.on.filter&&!M.fields.some(f=>f.filter)?'<p>No field has a few repeated values. Open the fields below and tick Filter to use one anyway.</p>':'')
     if(!quiet)$('sfFields').innerHTML=M.fields.map(f=>`<div class="sfField" data-k="${esc(f.key)}"><input type="text" value="${esc(f.label)}" aria-label="Name of this field" maxlength="28"><select aria-label="Type of ${esc(f.label)}">${Object.entries(TYPES).map(([v,l])=>`<option value="${v}"${v===f.type?' selected':''}>${l}</option>`).join('')}</select><small>${esc(f.sample)}</small><span>${['search','sort','filter'].filter(k=>S.on[k]).map(k=>`<label><input type="checkbox" data-f="${k}"${f[k]?' checked':''}>${{search:'Search',sort:'Sort',filter:'Filter'}[k]}</label>`).join('')}</span></div>`).join('')
-    const on=flagsOf(M,S),[,,make,note]=OUTPUTS[S.out]
-    $('sfOut').value=S.out
+    const kind=S.view?'script':S.out,on=flagsOf(M,S),[,,make,note]=OUTPUTS[kind]
+    $('sfOut').value=kind
     try{result=on.any?make(M,S,on):''}catch(error){result='';console.error(error)}
     $('sfCode').textContent=result||(on.any?'This page can’t be turned into a component. HTML page and Script tag still work.':'Choose at least one thing to add.')
     $('sfCopy').disabled=$('sfSave').disabled=!result
-    const left=(S.out==='react'||S.out==='vue')&&M.left
+    const left=(kind==='react'||kind==='vue')&&M.left
     $('sfNote').textContent=note+(S.jsx&&S.out!=='hook'?' Click handlers and state from your component aren’t carried over. Use the hook option to keep them.':'')
       +(left&&left.handlers+left.scripts?` Left out: ${[left.handlers&&left.handlers+' inline handler'+(left.handlers>1?'s':''),left.scripts&&left.scripts+' script'+(left.scripts>1?'s':'')].filter(Boolean).join(' and ')}.`:'')
       +(S.out==='script'&&S.jsx?' For a React app use the hook option, because React owns that list.':'')
     $('sfSize').textContent=result?(new Blob([result]).size/1024).toFixed(1)+(S.out==='html'&&S.tailwind?' KB, loads Tailwind from the web':' KB, no libraries added'):''
+    if(S.view)folder.paint(result,M,S.page)
   }
 
   $('sfPanel').innerHTML=Object.entries(FEATURES).map(([k,[l,d]])=>`<label><input type="checkbox" id="sfOn-${k}"><b>${l}</b><small>${d}</small></label>`).join('')
@@ -177,7 +214,10 @@ export function siftling(root){
   addEventListener('pointerdown',e=>{if(!e.target.closest?.('.sfMenu'))toggle(false)})
   addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('sfPanel').hidden){toggle(false);$('sfAdd').focus()}})
 
-  const use=(text,css='')=>{S.src=$('sfSrc').value=text;S.css=css;load()}
+  const use=(text,css='')=>{if(folder.active)$('sfShut').click();S.src=$('sfSrc').value=text;S.css=css;load()}
+  folder=siteFolder({$,root,probe,
+    show(view,source='',away=0,page=null){S.view=view||'';S.src=source;S.css='';S.away=away;S.page=page;$('sfThree').innerHTML='3 &nbsp; Add it to your site';$('sfCopy').textContent='Copy script';load()},
+    leave(){S.view='';S.src=$('sfSrc').value;$('sfThree').innerHTML='3 &nbsp; Take the code';$('sfCopy').textContent='Copy';load()}})
   let next=0
   $('sfSample').onclick=()=>{const list=Object.values(samples);use(list[next++%list.length][1]());$('sfSample').textContent='Another sample'}
   $('sfSrc').oninput=()=>{S.src=$('sfSrc').value;clearTimeout(typing);typing=setTimeout(load,450)}
@@ -208,8 +248,12 @@ export function siftling(root){
   }
   $('sfOpen').onclick=()=>$('sfFile').click()
   $('sfFile').onchange=async e=>{const files=[...e.target.files];e.target.value='';await take(files)}
-  root.addEventListener('drop',e=>{e.preventDefault();e.stopPropagation();take(e.dataTransfer.files)})
-  $('sfNet').onchange=e=>{S.web=e.target.checked;if(S.src.trim())load()}
+  root.addEventListener('drop',async e=>{
+    e.preventDefault();e.stopPropagation()
+    const files=[...e.dataTransfer.files],handle=await e.dataTransfer.items[0]?.getAsFileSystemHandle?.().catch(()=>null)
+    if(handle?.kind==='directory')folder.openHandle(handle);else take(files)
+  })
+  $('sfNet').onchange=e=>{S.web=e.target.checked;if((S.view||S.src).trim())load()}
   $('sfWhich').onchange=e=>{S.edits={};S.start='';S.size=0;frame.contentWindow.postMessage({type:'choose',i:+e.target.value},'*')}
   $('sfSet').onchange=e=>{const {id,value}=e.target;if(id==='sfPer')S.size=+value;if(id==='sfMore')S.more=!!value;if(id==='sfStart')S.start=value;run();$(id)?.focus()}
   const edit=(el,patch)=>{const k=el.closest('.sfField').dataset.k;S.edits[k]={...S.edits[k],...patch};run(true)}
@@ -219,9 +263,10 @@ export function siftling(root){
   $('sfOut').onchange=e=>{S.out=e.target.value;run(true)}
   const flash=(button,text,back)=>{button.textContent=text;setTimeout(()=>button.textContent=back,1500)}
   $('sfCopy').onclick=async()=>{
+    const label=S.view?'Copy script':'Copy'
     let ok=true
     try{await navigator.clipboard.writeText(result)}catch{const range=document.createRange();range.selectNodeContents($('sfCode'));getSelection().removeAllRanges();getSelection().addRange(range);ok=document.execCommand('copy')}
-    flash($('sfCopy'),ok?'Copied':'Copy blocked','Copy')
+    flash($('sfCopy'),ok?'Copied':'Copy blocked',label)
   }
   $('sfSave').onclick=()=>{
     const a=document.createElement('a')
@@ -240,7 +285,7 @@ export function siftling(root){
     if(OUTPUTS[saved?.out])S.out=saved.out
     S.more=!!saved?.more
     for(const k in FEATURES)$('sfOn-'+k).checked=S.on[k]
-    if(!S.src)stop('Paste a page, a list or a table to start','Or press Try sample. Everything stays in this browser.')
+    if(!S.src)stop('Paste a page, a list or a table to start','Or press Try sample. Have a whole site? Press Open site folder. Everything stays in this browser.')
     try{$('sfGrabLink').href='javascript:'+encodeURIComponent((await(ready??=loadParts())).grab)}
     catch{ready=null;stop('SIFTLING could not load its files','Reload the page while online, then try again.')}
   }}

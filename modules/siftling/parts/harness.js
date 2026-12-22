@@ -265,25 +265,28 @@ let running = null, list = null, items = null, cands = [];
 function scan() {
   cands = [];
   for (const el of [document.body, ...document.body.querySelectorAll("*")]) {
-    if (el.closest("svg,select,datalist,thead,tfoot") || el.children.length < 2) continue;
+    if (el.closest("svg,select,datalist,thead,tfoot,pre,code") || el.children.length < 2) continue;
     if (el.localName === "tr") continue;
     const got = repeats(el);
     if (got.length < 2) continue;
     const kinds = rawFields(got.slice(0, 40)).filter((f) => f.kinds > 1).length;
     if (!kinds) continue;
-    let score = Math.min(got.length, 24) * Math.min(kinds, 6) * (kinds > 1 ? 1 : 0.6);
-    if (el.closest("[class*=dropdown],[class*=menu],[class*=modal],[class*=offcanvas],[role=menu],[role=dialog],[hidden],form,.pagination")) score *= 0.2;
-    if (!got[0].getClientRects().length) score *= 0.1;
+    let score = Math.min(got.length, 24) * Math.min(kinds, 6) * (kinds > 1 ? 1 : 0.6), fit = 1;
+    if (el.closest("[class*=dropdown],[class*=menu],[class*=modal],[class*=offcanvas],[role=menu],[role=dialog],[hidden],form,.pagination")) fit *= 0.2;
+    if (!got[0].getClientRects().length) fit *= 0.1;
     if (got.length < 3) score *= 0.4;
-    if (el.closest("nav,header,aside,[role=navigation],.navbar,.sidebar")) score *= 0.06;
-    else if (el.closest("footer")) score *= 0.2;
+    if (el.closest("nav,header,aside,[role=navigation],.navbar,.sidebar")) fit *= 0.06;
+    else if (el.closest("footer")) fit *= 0.2;
     if (/^(tr|li|article)$/.test(got[0].localName)) score *= 1.3;
-    cands.push({ el, items: got, score });
+    if (kinds < 2 && /^(p|h[1-6]|section|br|pre)$/.test(got[0].localName)) fit *= 0.2; // running text, not a list
+    score *= fit;
+    cands.push({ el, items: got, score, fit });
   }
   cands.sort((a, b) => b.score - a.score);
   const top = cands[0];
   cands = cands.filter((c) => c === top || (c.items.length > 2 && c.score > top.score * 0.05 && !top.items.some((i) => i.contains(c.el)))).slice(0, 6);
 }
+const thing = (items) => items[0].localName === "tr" ? "rows" : items[0].localName === "li" ? "list items" : "cards";
 function choose(i) {
   running?.destroy(); running = null;
   ({ el: list, items } = cands[i]);
@@ -291,17 +294,20 @@ function choose(i) {
   const { host, wrap } = findHost(list);
   let up = 0; for (let e = list; e !== host; e = e.parentElement) up++;
   const nice = (e) => { const c = [...e.classList].find(plainClass); return e.localName + (e.id && /^[A-Za-z][\w-]*$/.test(e.id) ? "#" + e.id : c ? "." + c : ""); };
+  const top = headRow !== undefined && list.closest("table")?.rows[headRow];
   post({
-    type: "found", chosen: i, fields, headRow, up, wrap, look: look(items),
+    type: "found", chosen: i, heads: top ? [...top.cells].map((c) => c.textContent.trim()).join("|") : "", fields, headRow, up, wrap, look: look(items),
     list: selector(list), ...itemSelector(list, items), path: pathOf(list), picks: items.map((x) => [...list.children].indexOf(x)),
-    thing: items[0].localName === "tr" ? "rows" : /^li$/.test(items[0].localName) ? "list items" : "cards",
+    thing: thing(items), grid: items[0].localName !== "tr" && items[0].offsetTop === items[1].offsetTop && items[0].offsetLeft !== items[1].offsetLeft,
     choices: cands.map((c) => { const t = leaves(c.items[0], c.items[0], new Set())[0]; return `${c.items.length} × ${nice(c.items[0])}, first is "${t ? clean(t.el.textContent).slice(0, 26) : ""}"`; }),
     html: document.body.innerHTML, body: { class: document.body.className, style: document.body.getAttribute("style") || "" },
   });
 }
 
 // ---- React and TSX: already compiled by the page. Render once, keep the markup it produced
-async function renderReact({ code, last }) {
+async function renderReact({ code, last }, web) {
+  const make = React.createElement;
+  const React_ = web ? React : { ...React, createElement: (tag, props, ...kids) => make(tag, /^(iframe|frame|embed)$/.test(tag) ? { ...props, src: undefined } : props, ...kids) };
   const TAGS = { Table: "table", TableHeader: "thead", TableBody: "tbody", TableFooter: "tfoot", TableRow: "tr", TableHead: "th", TableCell: "td", Button: "button", Input: "input", Badge: "span", Link: "a", NavLink: "a", Image: "img", CardTitle: "h3", CardDescription: "p", Avatar: "span", AvatarFallback: "span", Label: "label" };
   const part = (name, mod) => {
     const tag = mod === "next/link" ? "a" : mod === "next/image" ? "img" : TAGS[name];
@@ -313,10 +319,10 @@ async function renderReact({ code, last }) {
     };
   };
   const mods = {};
-  const require = (m) => m === "react" ? React : /^react-dom/.test(m) ? ReactDOM : (mods[m] ||= new Proxy({}, { get: (_, k) => typeof k !== "string" ? undefined : k === "__esModule" ? true : /^[A-Z]/.test(k) || k === "default" ? part(k, m) : /^use/.test(k) ? () => ({}) : (...a) => a.flat(9).filter((x) => typeof x === "string").join(" ") }));
+  const require = (m) => m === "react" ? React_ : /^react-dom/.test(m) ? ReactDOM : (mods[m] ||= new Proxy({}, { get: (_, k) => typeof k !== "string" ? undefined : k === "__esModule" ? true : /^[A-Z]/.test(k) || k === "default" ? part(k, m) : /^use/.test(k) ? () => ({}) : (...a) => a.flat(9).filter((x) => typeof x === "string").join(" ") }));
   const module = { exports: {} };
   inline("window.siftlingUI = function (React, require, module, exports) {" + code + (last ? `\n;if(!module.exports.default)try{module.exports.default=${last}}catch{}` : "") + "\n}");
-  window.siftlingUI(React, require, module, module.exports);
+  window.siftlingUI(React_, require, module, module.exports);
   const App = module.exports.default || Object.values(module.exports).find((x) => typeof x === "function");
   if (!App) throw new Error("No component found. Export the component that shows the list.");
   const box = document.body.appendChild(document.createElement("div"));
@@ -357,7 +363,8 @@ addEventListener("DOMContentLoaded", async () => {
   const job = JSON.parse(document.getElementById("siftling-job").textContent);
   document.getElementById("siftling-job").remove();
   try {
-    if (job.react) await renderReact(job.react);
+    if (job.scan) { scan(); const c = cands[0]; const f = c ? rawFields(c.items).filter((x) => x.kinds > 1) : []; return post({ type: "scanned", n: c ? c.items.length : 0, thing: c && thing(c.items), fit: c ? c.fit : 0, full: f.filter((x) => x.some.length >= c.items.length * 0.9).length, all: f.length }); }
+    if (job.react) await renderReact(job.react, job.web);
     if (job.tailwind) {
       for (let i = 0; i < 60 && ![...document.querySelectorAll("style")].some((x) => /tailwindcss v\d/.test(x.textContent)); i++) await new Promise((r) => setTimeout(r, 40));
     }

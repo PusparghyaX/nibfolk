@@ -45,7 +45,7 @@ try:
         page.click('#run')
         page.wait_for_function("document.querySelector('#out').value.includes('trace_')")
         assert 'DemoIndexABC1234567_XYZ' not in page.input_value('#out')
-        assert '0.8.0 preview' in page.locator('footer').inner_text()
+        assert '0.9.0 preview' in page.locator('footer').inner_text()
         assert not page_errors, page_errors
         browser.close()
         print('PASS: real Chromium UI, paste, file, receipt, show-one, restore, extra-masking toggle and version')

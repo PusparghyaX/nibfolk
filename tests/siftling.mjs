@@ -35,8 +35,32 @@ assert.equal(names({page:2},{pageSize:2,more:true}),'Zed,amy,Bob,Éva')
 assert.deepEqual(pageNumbers(5,9),[1,'…',4,5,6,'…',9])
 assert.equal(sortChoices(fields)[2].label,'Points, low to high')
 
+// Code goes in just before </body>, and comes out leaving every byte as it was
+const site=await import('../modules/siftling/site.js')
+const code='<script>\n(() => {})();\n</script>'
+for(const page of [
+  '<html>\n  <body>\n  <ul></ul>\n  </body>\n</html>\n','<html>\r\n<body>\r\n<p>\r\n\t</body>\r\n</html>','<body><p>one line</p></body></html>','\uFEFF<!doctype html><body>é</BODY >',
+  '<ul><li>no body tag</ul>','<body>a<script>"</body>"</script></body><!-- </body> -->\n','<html><p>x</p>\n</html>','',
+]){
+  const added=site.addCode(page,code)
+  assert(site.hasCode(added)&&site.removeCode(added)===page,JSON.stringify(page))
+  assert.equal(site.addCode(added,code),added,'adding twice changes nothing')
+  assert.equal(site.removeCode(site.addCode(added,code+'<!-- $& $1 -->')),page,'updating replaces the old code')
+  if(page.includes('\r\n'))assert(!/[^\r]\n/.test(added),'keeps Windows line endings')
+}
+assert(site.addCode('<body>a<script>"</body>"</script></body>',code).endsWith('siftling:end -->\n</body>'))
+assert.equal(site.decode(new Uint8Array([0x63,0x61,0x66,0xe9])),null,'never rewrites a file that is not UTF-8')
+assert.deepEqual(site.targets('docs/a/index.html','../css/x.css?v=1#y'),['docs/css/x.css'])
+assert(site.targets('docs/a.html','/repo/css/x.css').includes('docs/css/x.css'))
+for(const away of ['https://a.example/x.css','//a.example/x.css','data:text/css,a','#top',''])assert.deepEqual(site.targets('a.html',away),[])
+assert(site.isTemplate('---\ntitle: x\n---\n<p>')&&site.isTemplate('<li>{% for a in b %}')&&site.isTemplate('<p>{{ page.title }}</p>')&&site.isTemplate('<?php echo 1 ?>'))
+assert(!site.isTemplate('<p>plain</p><script>const a={b:{}};x=`{{y}}`</script>'))
+assert(site.isBuilt('_site/a/index.html',site.builder(['_config.yml']))&&!site.isBuilt('a/index.html',site.builder(['_config.yml'])))
+assert(!site.isBuilt('public/list.html',site.builder(['vite.config.js'])),'a Vite app keeps its own pages in public')
+assert(site.skipFolder('node_modules')&&site.skipFolder('.git')&&!site.skipFolder('docs'))
+
 // Nothing here may call home. The one web address is a Tailwind tag written into the person's own page.
-for(const file of ['ui.js','codegen.mjs','stage.js',...readdirSync(at('parts')).map(f=>'parts/'+f)]){
+for(const file of ['ui.js','folder.js','site.js','codegen.mjs','stage.js',...readdirSync(at('parts')).map(f=>'parts/'+f)]){
   const urls=(readFileSync(at(file),'utf8').match(/https?:\/\/[^\s'"`)]+/g)||[]).filter(u=>!u.startsWith('http://www.w3.org/'))
   assert.deepEqual(urls.filter(u=>!(file==='codegen.mjs'&&u.includes('@tailwindcss/browser'))),[],file)
 }

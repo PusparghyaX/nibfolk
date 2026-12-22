@@ -6,7 +6,7 @@ assets=['index.html','manifest.json','trust.html','LICENSE','README.md','.pushch
 Path('web/assets.json').write_text(json.dumps(sorted(set(assets+['web/assets.json'])),indent=2)+'\n')
 files=['./', *sorted(set(assets+['web/assets.json']))]
 Path('sw.js').write_text("const files="+json.dumps(files)+"""
-const cache='nibfolk-0.8.0-'+new URL(self.registration.scope).pathname
+const cache='nibfolk-0.9.0-'+new URL(self.registration.scope).pathname
 self.oninstall=e=>e.waitUntil(caches.open(cache).then(c=>c.addAll(files.map(path=>new Request(new URL(path,self.registration.scope),{cache:'reload'})))).then(()=>self.skipWaiting()))
 self.onactivate=e=>e.waitUntil((async()=>{const scope=new URL(self.registration.scope).pathname;
  for(const key of await caches.keys()){
