@@ -17,6 +17,8 @@ assert.equal(number('n/a'),null)
 const date=(text,type='date')=>parseValue(text,type)
 assert(date('5 months ago')<date('2 weeks ago')&&date('2 weeks ago')<date('yesterday')&&date('yesterday')<date('1 hour ago'))
 assert(date('04/12/2026','dmy')<date('11/12/2026','dmy'))
+assert(date('0 days ago')>date('5 hours ago'),'0 days ago is today, not yesterday')
+assert(date('an hour ago')<date('5 minutes ago')&&date('a day ago')<date('an hour ago'),'a/an still count as one')
 assert(date('Added 9 Sep 2026')<date('12 Nov 2026'))
 
 // Search, filter, sort and pages together
