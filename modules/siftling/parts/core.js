@@ -16,7 +16,8 @@ function parseValue(text, type) {
   const ago = t.match(/(\d+|an?)\s*(mo|s|m|h|d|w|y)[a-z]*\s+ago/i);
   if (ago) {
     const secs = { s: 1, m: 60, h: 3600, d: 86400, w: 604800, mo: 2629800, y: 31557600 };
-    return Date.now() - (parseInt(ago[1]) || 1) * secs[ago[2].toLowerCase()] * 1000;
+    // 1 only for "a"/"an"; a written number counts as itself, so 0 stays 0.
+    return Date.now() - (/^\d/.test(ago[1]) ? +ago[1] : 1) * secs[ago[2].toLowerCase()] * 1000;
   }
   const dmy = type === "dmy" && t.match(/(\d{1,2})[/.-](\d{1,2})[/.-](\d{2,4})/);
   if (dmy) return Date.UTC(dmy[3].length < 3 ? 2000 + +dmy[3] : +dmy[3], dmy[2] - 1, +dmy[1]);
