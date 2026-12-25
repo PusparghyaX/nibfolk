@@ -1,6 +1,7 @@
 import {isTextCandidate,markdownReport,scanRepo} from './engine.mjs'
 
 const esc=value=>String(value).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))
+const findingId=item=>item.rule+'|'+item.file+'|'+item.line+'|'+item.title
 const formatBytes=n=>n<1024?`${n} B`:n<1048576?`${(n/1024).toFixed(1)} KiB`:`${(n/1048576).toFixed(1)} MiB`
 
 async function readSelection(list,onProgress){
@@ -56,7 +57,7 @@ export function pushcheck(root){
   }
   function render(){
     if(!result)return
-    const visible=result.findings.filter(item=>!ignored.has(item.rule+'|'+item.file+'|'+item.line))
+    const visible=result.findings.filter(item=>!ignored.has(findingId(item)))
     const blocks=visible.filter(item=>item.severity==='block').length
     const reviews=visible.filter(item=>item.severity==='review').length
     const status=blocks?'block':reviews?'review':'ready'
@@ -70,7 +71,7 @@ export function pushcheck(root){
     let html=''
     if(filter==='all'||filter==='block'||filter==='review'){
       const list=visible.filter(item=>filter==='all'||item.severity===filter)
-      html+=list.map(item=>`<article class="pcfinding ${item.severity}"><span>${item.severity==='block'?'!':'?'}</span><div><b>${esc(item.title)}</b>${item.file?`<code>${esc(item.file)}${item.line?':'+item.line:''}</code>`:''}<p>${esc(item.detail)}</p><small>${esc(item.fix)}</small></div><button data-ignore="${esc(item.rule+'|'+item.file+'|'+item.line)}" title="Dismiss this finding">Dismiss</button></article>`).join('')
+      html+=list.map(item=>`<article class="pcfinding ${item.severity}"><span>${item.severity==='block'?'!':'?'}</span><div><b>${esc(item.title)}</b>${item.file?`<code>${esc(item.file)}${item.line?':'+item.line:''}</code>`:''}<p>${esc(item.detail)}</p><small>${esc(item.fix)}</small></div><button data-ignore="${esc(findingId(item))}" title="Dismiss this finding">Dismiss</button></article>`).join('')
     }
     if(filter==='all'||filter==='pass')html+=result.passes.map(item=>`<article class="pcfinding pass"><span>✓</span><div><b>${esc(item)}</b></div></article>`).join('')
     if(!html)html='<div class="pcempty">No findings in this view.</div>'
@@ -79,7 +80,7 @@ export function pushcheck(root){
     root.querySelectorAll('[data-filter]').forEach(button=>button.classList.toggle('on',button.dataset.filter===filter))
   }
   function currentReport(){
-    const kept=result.findings.filter(item=>!ignored.has(item.rule+'|'+item.file+'|'+item.line))
+    const kept=result.findings.filter(item=>!ignored.has(findingId(item)))
     return {...result,findings:kept,counts:{
       block:kept.filter(item=>item.severity==='block').length,
       review:kept.filter(item=>item.severity==='review').length,
