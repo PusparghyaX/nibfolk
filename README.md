@@ -13,7 +13,7 @@
   &nbsp;·&nbsp; <a href="https://shouvik12.github.io/nibfolk/trust.html">What stays on your device</a>
 </p>
 
-<p align="center"><sub>v0.9.1 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
+<p align="center"><sub>v0.9.2 developer preview · Apache-2.0 · no account · no analytics · no cloud AI</sub></p>
 
 ---
 
@@ -54,15 +54,15 @@ This is a developer preview, so it isn't on the Chrome Web Store yet. Installing
 **1. Download and extract**
 
 1. Open the [nibfolk website](https://shouvik12.github.io/nibfolk/), click **Chrome extension** at the top, then **Download extension ZIP**.
-2. Save `nibfolk-chrome-0.9.1.zip` in Downloads.
-3. Extract it into its own folder named `nibfolk-chrome-0.9.1`. The files sit at the root of the archive, so don't extract it straight into Downloads.
+2. Save `nibfolk-chrome-0.9.2.zip` in Downloads.
+3. Extract it into its own folder named `nibfolk-chrome-0.9.2`. The files sit at the root of the archive, so don't extract it straight into Downloads.
 
 macOS (Terminal):
 
 ```bash
 cd ~/Downloads
-mkdir -p nibfolk-chrome-0.9.1
-unzip nibfolk-chrome-0.9.1.zip -d nibfolk-chrome-0.9.1
+mkdir -p nibfolk-chrome-0.9.2
+unzip nibfolk-chrome-0.9.2.zip -d nibfolk-chrome-0.9.2
 ```
 
 If Finder already extracted it into a folder, use that folder. **Windows:** right-click the ZIP, choose **Extract All** and pick a dedicated folder. **Linux:** use your archive manager, or `unzip -d` as above.
@@ -72,7 +72,7 @@ If Finder already extracted it into a folder, use that folder. **Windows:** righ
 1. Open desktop Chrome and go to `chrome://extensions`.
 2. Turn on **Developer mode** in the top-right corner.
 3. Click **Load unpacked** and select the extracted folder that contains `manifest.json`.
-4. Check that nibfolk **0.9.1** appears and is enabled. If an older unpacked version is installed, disable it while you test.
+4. Check that nibfolk **0.9.2** appears and is enabled. If an older unpacked version is installed, disable it while you test.
 5. Click the puzzle-piece icon in the toolbar and pin nibfolk.
 
 Keep the extracted folder where it is while the extension is installed. This build is for desktop Chrome. Safari can use the website but can't install the extension.
@@ -261,6 +261,7 @@ The playground has been tested in Chromium with HTML, text and scanned PDFs, PNG
 
 ## Recent adventures
 
+- **0.9.2** The first fixes from outside contributors. Dismissing one PUSHCHECK finding no longer hides others, thanks to [haseemajaz](https://github.com/haseemajaz). SIFTLING sorts "0 days ago" as today, thanks to [PusparghyaX](https://github.com/PusparghyaX).
 - **0.9.1** DIFFY dims the timestamps and IDs it ignores, so the real change stands out. FITCHECK's **Replay race** button races again.
 - **0.9** SIFTLING opens whole site folders and adds the code to your pages itself. Its preview in the extension no longer opens a connection when a pasted page contains a frame.
 - **0.8** SIFTLING climbs in with a sieve. Paste a list, get search, sorting and pages in your own design.

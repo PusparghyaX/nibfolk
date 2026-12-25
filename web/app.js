@@ -143,7 +143,7 @@ $('downloadExt').onclick=async()=>{
   const zip=zipSync(files,{level:0})
   const a=document.createElement('a')
   a.href=URL.createObjectURL(new Blob([zip],{type:'application/zip'}))
-  a.download='nibfolk-chrome-0.9.1.zip'
+  a.download='nibfolk-chrome-0.9.2.zip'
   document.body.append(a);a.click();a.remove()
   setTimeout(()=>URL.revokeObjectURL(a.href),60000)
   note.textContent='ZIP ready. Check Downloads, then follow the steps below.'

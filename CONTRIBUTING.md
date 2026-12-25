@@ -23,13 +23,9 @@ If you find a security problem, open an issue that only says you found one, with
 
 ## Good first tasks
 
-These are real and small. Comment on the issue, or open one, so two people don't fix the same thing.
+Look for issues labelled [good first issue](https://github.com/shouvik12/nibfolk/issues?q=is%3Aissue+is%3Aopen+label%3A%22good+first+issue%22). They're real and small, and each one says how to see the bug, where the code is and how to check your fix.
 
-- **PUSHCHECK: dismissing one finding can hide three.** Press **Try sample**, then dismiss a missing `.gitignore` pattern. The other two disappear with it, because all three share the same ID (`rule|file|line` in `modules/pushcheck/ui.js`). `tests/pushcheck-browser.py` fails until this is fixed.
-- **SIFTLING: "0 days ago" sorts as yesterday.** See `parseValue` in `modules/siftling/parts/core.js`.
-- **SIFTLING: `2026-03-12` in a day-first date column is read as 26 March 2012.** It's the same function. Dates that start with a four-digit year should be read as year, month, day.
-
-Add a check for the fix to `tests/siftling.mjs` or the matching PUSHCHECK test.
+Leave a comment before you start, so two people don't fix the same thing. If you've found a small bug that isn't listed, open an issue for it first.
 
 ## Suggest a new creature
 
